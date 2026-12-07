@@ -1,0 +1,94 @@
+江苏代维管理看板 · 使用说明
+========================================
+
+一、怎么打开
+1. 解压后保持目录完整，直接双击“index.html”，用 Edge / Chrome 打开即可。
+2. 不需要联网，不需要安装任何依赖，也没有 CDN 请求。
+3. 页面使用 # 路由，浏览器前进 / 后退可用；地址栏里的链接可以直接复制给同一台机器上的同事打开。
+
+二、目录结构
+江苏代维管理看板/
+├── index.html          唯一入口，包含全部页面模板
+├── 使用说明.txt        本文件
+└── assets/
+    ├── app.css         全部样式 + A3 横向打印样式
+    ├── data.js         ★ 以后只改这一个文件
+    ├── map-js.js       江苏 13 市 SVG 路径（平时不用动）
+    └── app.js          路由 + 页面渲染逻辑
+
+三、页面与路由
+- 首页（地图 + 排行）：index.html 或 index.html#/
+- 地市详情：index.html#/city/320300（320300 为徐州市，其他地市同理）
+- 单位详情：index.html#/unit/U001（U001 为单位编号，见 data.js）
+- 项目视角：index.html#/project/integrated（综合代维）
+                    #/project/tower（铁塔代维）
+                    #/project/rectify（铁塔整治）
+                    #/project/dismantle（拆塔）
+- 合同与标段：index.html#/contracts
+                也可直达某个标段：index.html#/contracts/B001
+- 份额：index.html#/shares
+- 通报：index.html#/notices
+
+四、怎么改数据（重点）
+1. 只改 assets/data.js，不要改 app.js 里的数字。
+2. data.js 里是一个全局对象 window.DB，主要包含：
+   - meta       版本、数据截止日、数据说明
+   - cities     13 个地市（code 行政区划码、name、region、manager、districts）
+   - projects   四类代维项目（key、name、color、desc）
+   - units      代维单位：id、name、types、cities、areas、owner、phone、period、status
+   - staff      人员：name、unit、ptype、city、section、contract、post、cert、certExp、onJob
+   - contracts  合同：id、no、unit、title、start、end、amount、amountText、section、status、file
+   - sections   标段：id、name、unit、contract、project、types、cities、districts、status
+   - shares     份额：city、unit、value（万元）；百分比由页面按地市总额计算
+   - notices    通报：id、period、date、city、units、issues、problem、status、rectifyRate、deadline
+3. 单位与地市的关系写在 units[].cities 中，例如：
+   "cities": { "integrated": ["320100","320300"], "tower": ["320300"] }
+   表示该单位在南京、徐州做综合代维，只在徐州做铁塔代维。
+4. 人员的 unit 填单位 id，city 填地市 code，ptype 填 integrated / tower / rectify / dismantle；
+   section 填标段 id，contract 填合同 id，与 contracts / sections 表保持一致。
+5. 标段覆盖范围写在 sections[].cities 和 sections[].districts 中；
+   份额只维护 shares[].value（万元），百分比和全省占比均由页面自动计算。
+6. 地市页的份额、合同、通报摘要，单位页的合同卡和人员名册，都直接读取以上同一份表，不需要另外维护。
+7. 改完保存，浏览器按 Ctrl+F5 刷新即可；页面上的 KPI、排行、矩阵、地图配色、份额占比都会自动重算。
+
+五、当前数据说明（原型阶段）
+1. 单位名称、项目负责人、地市 / 区县覆盖关系，取自 JYC待办.xlsx 的“代维”和“分区域”工作表。
+2. 人员姓名为生成的示例姓名；证书、证书有效期、合同金额、份额、通报内容为占位 / 示例值。
+3. 数据截止日暂定 2026-11-30，仅用于演示证书 90 天到期、已过期等状态。
+4. 待确认项按默认值处理，并在页面不显眼处标注“待确认”：
+   - 区域划分：苏南 / 苏中 / 苏北
+   - 份额口径：合同金额折算，支持百分比与金额两种查看方式
+   - 数据更新时间：暂用示例日期
+
+六、地图说明
+1. 地图为内联 SVG，纯本地渲染，不使用在线瓦片、不请求任何 CDN，断网也能正常显示。
+2. 当前 13 市轮廓取自阿里云 DataV.GeoAtlas 的江苏省及 13 地市行政区划边界，开发阶段一次性抓取并内联为静态路径；运行时完全离线。
+3. 该边界数据仅用于界面原型展示。正式对外发布前，请按贵司合规要求替换为指定地图服务商提供的行政区划边界；替换时保持 assets/map-js.js 中 window.JS_MAP 结构不变，只替换 cities[].d、cities[].label 和 backdrop 即可，页面逻辑不用改。
+4. 首页地图按“单位数”分三档浅蓝；悬停会轻微上浮并弹出地市小卡；点击进入地市详情。
+5. 项目页、单位页共用同一套地图路径；项目页只高亮本项目覆盖的地市，单位页只高亮该单位覆盖的地市。
+6. 地图右上角“江苏全省”按钮用于清除高亮、回到全省概览状态。
+
+七、合同 / 份额 / 通报模块
+1. 合同与标段（#/contracts）：上方为合同档案表，下方左侧为标段列表，右侧为选中标段的覆盖地市 / 区县、承担单位、合同和人员对应表。
+2. 份额（#/shares）：左侧按地市列出份额总额与头部单位，右侧显示选中城市各单位的份额；顶部可在“百分比 / 金额（万元）”之间切换，底部为全省单位汇总。
+3. 通报（#/notices）：支持按期次、地市、单位、整改状态筛选；表格内可点击地市或单位跳转，状态分为已整改 / 整改中 / 逾期。
+4. 地市页底部的份额、合同与标段、通报摘要，以及单位页的合同卡、人员名册标段 / 合同列、通报记录，均直接读取 data.js 中同一份 contracts / sections / shares / notices 表，不维护第二套数据。
+
+八、打印
+1. 单位详情页右上角有“打印名册”按钮，也可直接 Ctrl+P。
+2. 打印样式按 A3 横版设置（@page size: A3 landscape），并隐藏顶部导航、页脚、搜索框、筛选器、份额口径切换等非打印内容。
+3. 合同与标段、份额、通报页面的长列表在打印时会展开，不显示内部滚动条；表格行设置了避免跨页断裂。
+4. 原型阶段只做了基础打印适配；正式使用前建议在打印预览中确认分页，必要时微调 app.css 末尾的打印样式。
+5. 合同附件当前为示例文件名，离线包里没有真实附件，正式交付时可替换为附件链接或文件路径。
+
+九、已知限制
+1. 按 1440px 桌面屏设计，未做移动端适配。
+2. 浏览器 file:// 协议下不能 fetch 本地 JSON，因此数据必须放在 data.js 里。
+3. 证书状态按“数据截止日”计算：有效期早于截止日显示红色“已过期”，90 天内到期显示黄色“90天内”。
+4. 通报整改率、合同金额、份额、标段覆盖关系均为示例值，不代表真实履约情况。
+
+十、建议的下一步
+1. 用真实数据替换 data.js 中的 units / staff / contracts / sections / shares / notices。
+2. 确认区域划分口径和份额计算口径后，同步修改 data.js 与页面上的“待确认”标注。
+3. 拿到合规行政区划边界后替换 map-js.js。
+4. 逐条核对单位、人员、证书、合同、标段、份额、通报，再按 A3 打印预览微调分页。
