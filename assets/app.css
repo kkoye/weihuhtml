@@ -428,7 +428,7 @@ table { border-collapse: collapse; width: 100%; }
 .type-num { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .type-num b { color: var(--text); font-weight: 600; }
 
-.home-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .stat-card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -719,6 +719,7 @@ table { border-collapse: collapse; width: 100%; }
 .project-unit-row:hover { border-color: #A8C4E6; background: #FAFCFF; }
 .pur-name { font-weight: 600; font-size: 12.5px; color: var(--text); }
 .pur-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.pur-meta a { color: var(--primary); }
 .pur-stats { text-align: right; font-size: 11px; color: var(--muted); white-space: nowrap; }
 .pur-stats b { display: inline; font-size: 16px; color: var(--primary); margin-right: 2px; }
 
@@ -760,6 +761,38 @@ table { border-collapse: collapse; width: 100%; }
 .inspection-plan-table th:nth-child(5) { width: 16%; }
 .inspector-pair { display: inline-flex; align-items: center; gap: 6px; }
 .inspector-pair i { font-style: normal; color: #C3CCD8; }
+
+.page-inspection .city-kpis .kpi { min-width: 90px; max-width: 132px; padding: 8px 10px 9px; }
+.page-inspection .city-kpis .kpi span { white-space: normal; line-height: 1.35; }
+.inspection-exec-table th:nth-child(1) { width: 30%; }
+.inspection-exec-table th:nth-child(2) { width: 22%; }
+.inspection-exec-table th:nth-child(3) { width: 26%; }
+.inspection-exec-table th:nth-child(4) { width: 22%; }
+.inspection-exec-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.city-dist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.city-dist-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.city-dist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #FBFCFE;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.city-dist-item i { font-style: normal; }
+.city-dist-item b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .hazard-stats {
   display: grid;
@@ -1147,6 +1180,64 @@ table { border-collapse: collapse; width: 100%; }
 
 /* ---------- 站址台账 ---------- */
 .site-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.site-list-tools { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.site-list-tools .search-input { width: 360px; max-width: 100%; }
+.site-search-hint { font-size: 10px; color: var(--muted); }
+.site-pager { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding-top: 10px; }
+.site-page-btn { height: 28px; padding: 0 12px; border: 1px solid var(--line); background: #fff; border-radius: 5px; color: var(--text-2); font-size: 11px; cursor: pointer; }
+.site-page-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.site-page-btn:disabled { opacity: .45; cursor: not-allowed; }
+.site-page-info { font-size: 11px; color: var(--muted); }
+.site-contacts-card { grid-column: 1 / -1; }
+
+/* 拆塔高危作业与巡检合同执行 */
+.project-safety-card { margin-top: 16px; }
+.project-safety-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.project-safety-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.project-safety-metric { padding: 12px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
+.project-safety-metric span { display: block; font-size: 10px; color: var(--muted); }
+.project-safety-metric b { display: block; margin-top: 6px; font-size: 13px; color: var(--text); }
+.project-safety-card .matrix-cell { cursor: default; }
+
+.hazard-rules { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.hazard-rule { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 10px; color: var(--text-2); }
+.hazard-rule span { color: var(--muted); }
+.hazard-rule b { font-weight: 500; text-align: right; }
+.hazard-rule-formula { margin-top: 6px; padding: 7px 9px; background: #FBFCFE; border: 1px dashed var(--line-soft); border-radius: 6px; font-size: 10px; color: var(--muted); line-height: 1.6; }
+.inspection-contract-card { margin-top: 16px; }
+.contract-breakdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.contract-breakdown-item { padding: 9px 11px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
+.contract-breakdown-item span { display: block; font-size: 10px; color: var(--muted); }
+.contract-breakdown-item b { display: block; margin-top: 4px; font-size: 13px; color: var(--text); }
+.contract-note { margin-top: 10px; padding: 8px 10px; background: #FFF9EE; border: 1px solid #F2DFC0; border-radius: 6px; font-size: 10px; color: #8A6220; line-height: 1.6; }
+.rate-abnormal { color: var(--danger); font-weight: 700; }
+.total-row { background: #FBFCFE; font-weight: 600; }
+.contract-exec-table { min-width: 1060px; }
+.table-scroll.contract-scroll { max-height: none; }
+.contract-exec-table th { vertical-align: bottom; }
+.contract-exec-table th.col-other { min-width: 210px; white-space: normal; }
+.contract-exec-table th small { display: block; font-size: 10px; font-weight: 400; line-height: 1.4; white-space: normal; }
+.contract-exec-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.contract-exec-table td.contract-merged { background: #FBFCFE; font-weight: 600; vertical-align: top; }
+.contract-exec-table tr.contract-subtotal td { background: #F1F5FB; font-weight: 700; }
+.contract-exec-table tr.contract-total td {
+  background: #E7EFFA;
+  font-weight: 700;
+  border-top: 2px solid #C9DCF3;
+}
+.contract-note div + div { margin-top: 2px; }
+.contract-note-sub { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #E7D3AC; color: #9A7328; }
+.inspection-flow-stage + .inspection-flow-stage { margin-top: 10px; }
+.inspection-flow-title { margin-bottom: 6px; font-size: 10px; font-weight: 600; color: var(--muted); }
+.inspection-flow-note { margin-top: 6px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+
+@media (max-width: 1180px) {
+  .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .check-point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meeting-safety-grid, .inspection-progress-grid, .project-safety-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cert-req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contract-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .site-filter-chip {
   padding: 3px 10px;
   border: 1px solid var(--line);
@@ -1157,14 +1248,13 @@ table { border-collapse: collapse; width: 100%; }
   cursor: pointer;
 }
 .site-filter-chip.active { background: var(--primary-soft); border-color: #BBD2F0; color: var(--primary); font-weight: 600; }
-.site-table { min-width: 880px; }
-.site-table th:nth-child(1) { width: 14%; }
-.site-table th:nth-child(2) { width: 18%; }
-.site-table th:nth-child(3) { width: 18%; }
-.site-table th:nth-child(4) { width: 14%; }
-.site-table th:nth-child(5) { width: 14%; }
-.site-table th:nth-child(6) { width: 14%; }
-.site-table th:nth-child(7) { width: 8%; }
+.site-table { min-width: 760px; }
+.site-table th:nth-child(1) { width: 16%; }
+.site-table th:nth-child(2) { width: 20%; }
+.site-table th:nth-child(3) { width: 20%; }
+.site-table th:nth-child(4) { width: 16%; }
+.site-table th:nth-child(5) { width: 18%; }
+.site-table th:nth-child(6) { width: 10%; }
 .site-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .site-def-list { display: flex; flex-direction: column; }
 .site-def-row {
@@ -1176,6 +1266,7 @@ table { border-collapse: collapse; width: 100%; }
   border-bottom: 1px dashed var(--line-soft);
   font-size: 12px;
 }
+.site-def-row b { min-width: 0; text-align: right; overflow-wrap: anywhere; }
 .site-def-row:last-child { border-bottom: 0; }
 .site-def-row span { color: var(--muted); }
 .site-def-row b { font-weight: 600; text-align: right; word-break: break-all; }
@@ -1668,4 +1759,60 @@ table { border-collapse: collapse; width: 100%; }
   .section-cities { grid-template-columns: 1fr 1fr; }
   .data-table tr { break-inside: avoid; }
   .summary-links a::after { content: ""; }
+}
+
+/* ---------- JYC待办内容补充 ---------- */
+.table-note { padding: 10px 2px 0; font-size: 10px; color: var(--muted); line-height: 1.6; }
+.knowledge-doc-main { min-width: 0; }
+.knowledge-doc-main b { display: block; }
+.knowledge-doc-main span { display: block; margin-top: 3px; }
+.knowledge-doc > a { flex-shrink: 0; color: var(--primary); font-size: 10px; text-decoration: none; }
+.knowledge-doc > .tag-muted { flex-shrink: 0; }
+
+.discharge-step small { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); line-height: 1.5; }
+.inspection-progress-card { margin-top: 16px; }
+.inspection-progress-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.inspection-progress-list { display: flex; flex-direction: column; gap: 8px; }
+.inspection-progress-note { padding: 8px 10px; background: #FBFCFE; border: 1px dashed var(--line); border-radius: 6px; font-size: 11px; color: var(--text-2); line-height: 1.6; }
+
+.check-point-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.check-point-block { padding: 10px 12px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
+.check-point-block h3 { margin: 0 0 8px; font-size: 11px; color: var(--text); }
+.check-point-body { display: flex; flex-wrap: wrap; gap: 5px; }
+.check-note-list { margin-top: 14px; }
+.check-note-list h3 { margin: 0 0 6px; font-size: 11px; color: var(--text-2); }
+.check-note { padding: 6px 0; border-top: 1px dashed var(--line-soft); font-size: 11px; color: var(--text-2); line-height: 1.6; }
+
+.meeting-safety-card { margin-top: 16px; }
+.meeting-safety-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.meeting-safety-stat { padding: 10px 12px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
+.meeting-safety-stat b { display: block; font-size: 20px; color: var(--primary); line-height: 1.2; }
+.meeting-safety-stat span { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
+.meeting-safety-format { margin-top: 8px; font-size: 10px; color: var(--muted); }
+.meeting-safety-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; margin-top: 12px; }
+.meeting-safety-grid h3 { margin: 0 0 8px; font-size: 11px; color: var(--text-2); }
+.meeting-safety-chips { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+
+.cert-req-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.cert-req { padding: 10px 12px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
+.cert-req span { display: block; font-size: 10px; color: var(--muted); }
+.cert-req b { display: block; margin-top: 5px; font-size: 16px; color: var(--primary); }
+.cert-progress { margin-top: 14px; }
+.cert-progress h3 { margin: 0 0 7px; font-size: 11px; color: var(--text-2); }
+.cert-progress-item { display: flex; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--line-soft); font-size: 11px; }
+.cert-progress-item span { flex: 0 0 120px; color: var(--muted); }
+.cert-progress-item b { font-weight: 500; color: var(--text-2); }
+.region-table { min-width: 860px; }
+.region-unit { display: block; font-size: 11px; color: var(--text); font-weight: 600; }
+.region-table small { display: block; margin-top: 2px; font-size: 10px; color: var(--muted); }
+.region-table .status-tag { margin-bottom: 3px; }
+.handover-progress-card { margin-top: 16px; }
+.handover-progress-list { display: flex; flex-direction: column; gap: 8px; }
+.handover-progress-note { padding: 8px 10px; background: #FBFCFE; border: 1px dashed var(--line); border-radius: 6px; font-size: 11px; color: var(--text-2); line-height: 1.6; }
+
+@media (max-width: 1180px) {
+  .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .check-point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meeting-safety-grid, .inspection-progress-grid { grid-template-columns: 1fr; gap: 12px; }
+  .cert-req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

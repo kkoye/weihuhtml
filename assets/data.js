@@ -337,10 +337,9 @@ window.DB = {
           "321100"
         ],
         "rectify": [
-          "320200",
-          "320400",
-          "320500",
-          "321200"
+          "321000",
+          "321200",
+          "320800"
         ]
       },
       "areas": {
@@ -379,6 +378,13 @@ window.DB = {
           "姜堰区",
           "靖江市",
           "泰兴市"
+        ],
+        "320800": [
+          "洪泽县",
+          "淮安区",
+          "淮阴区",
+          "金湖县",
+          "涟水县"
         ]
       },
       "owner": "孔存款",
@@ -462,16 +468,17 @@ window.DB = {
           "320500"
         ],
         "rectify": [
-          "320100",
-          "321000",
-          "321100"
+          "320500",
+          "320200",
+          "320600"
         ],
         "dismantle": [
-          "320300",
-          "320700",
-          "320800",
-          "321000",
-          "321300"
+          "320100",
+          "320200",
+          "320400",
+          "320500",
+          "320600",
+          "321100"
         ]
       },
       "areas": {
@@ -479,6 +486,13 @@ window.DB = {
           "常熟市",
           "张家港市",
           "相城区"
+        ],
+        "320600": [
+          "如东县",
+          "如皋市",
+          "崇川区",
+          "海安县",
+          "港闸区"
         ],
         "321100": [
           "丹阳市",
@@ -563,7 +577,9 @@ window.DB = {
           "321200"
         ],
         "rectify": [
-          "320500"
+          "320100",
+          "321100",
+          "320400"
         ]
       },
       "areas": {
@@ -608,6 +624,13 @@ window.DB = {
           "虎丘区",
           "昆山市",
           "太仓市"
+        ],
+        "320400": [
+          "金坛区",
+          "溧阳市",
+          "天宁区",
+          "武进区",
+          "新北区"
         ]
       },
       "owner": "卢仁朝",
@@ -1110,9 +1133,9 @@ window.DB = {
       "cities": {
         "rectify": [
           "320300",
+          "321300",
           "320700",
-          "320800",
-          "321300"
+          "320900"
         ]
       },
       "areas": {
@@ -1143,6 +1166,13 @@ window.DB = {
           "淮阴区",
           "金湖县",
           "涟水县"
+        ],
+        "320900": [
+          "响水县",
+          "射阳县",
+          "建湖县",
+          "滨海县",
+          "阜宁县"
         ]
       },
       "owner": "张兵",
@@ -1161,12 +1191,13 @@ window.DB = {
       ],
       "cities": {
         "dismantle": [
-          "320100",
-          "320200",
-          "320400",
-          "320500",
-          "320600",
-          "321100"
+          "320300",
+          "320700",
+          "320800",
+          "320900",
+          "321000",
+          "321200",
+          "321300"
         ]
       },
       "areas": {
@@ -2761,7 +2792,7 @@ window.DB = {
       "name": "罗林",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320200",
+      "city": "321000",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2028-07-27",
@@ -2774,7 +2805,7 @@ window.DB = {
       "name": "马鑫",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320200",
+      "city": "321000",
       "post": "安全员",
       "cert": "安全员证",
       "certExp": "2028-02-10",
@@ -2787,7 +2818,7 @@ window.DB = {
       "name": "吴敏",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320200",
+      "city": "321000",
       "post": "安全员",
       "cert": "安全员证",
       "certExp": "2028-11-05",
@@ -2800,7 +2831,7 @@ window.DB = {
       "name": "杨武",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320400",
+      "city": "321200",
       "post": "资料员",
       "cert": "电工证",
       "certExp": "2027-09-05",
@@ -2813,7 +2844,7 @@ window.DB = {
       "name": "杜敏",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320400",
+      "city": "321200",
       "post": "安全员",
       "cert": "安全员证",
       "certExp": "2028-09-29",
@@ -2826,7 +2857,7 @@ window.DB = {
       "name": "苏红梅",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "320800",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2027-02-23",
@@ -2839,7 +2870,7 @@ window.DB = {
       "name": "苏海涛",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "320800",
       "post": "整治施工员",
       "cert": "登高证",
       "certExp": "2027-11-14",
@@ -2852,7 +2883,7 @@ window.DB = {
       "name": "胡成",
       "unit": "U002",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "320800",
       "post": "资料员",
       "cert": "安全员证",
       "certExp": "2028-06-09",
@@ -3905,7 +3936,7 @@ window.DB = {
       "name": "廖华",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "320100",
+      "city": "320500",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2027-01-16",
@@ -3918,7 +3949,7 @@ window.DB = {
       "name": "高娟",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "320100",
+      "city": "320500",
       "post": "安全员",
       "cert": "安全员证",
       "certExp": "2028-05-03",
@@ -3931,7 +3962,7 @@ window.DB = {
       "name": "刘宁",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "321000",
+      "city": "320200",
       "post": "整治施工员",
       "cert": "登高证",
       "certExp": "2027-09-15",
@@ -3944,7 +3975,7 @@ window.DB = {
       "name": "崔岩",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "321000",
+      "city": "320200",
       "post": "资料员",
       "cert": "登高证",
       "certExp": "2028-06-03",
@@ -3957,7 +3988,7 @@ window.DB = {
       "name": "田洋",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "321100",
+      "city": "320600",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2028-08-02",
@@ -3970,7 +4001,7 @@ window.DB = {
       "name": "魏海涛",
       "unit": "U004",
       "ptype": "rectify",
-      "city": "321100",
+      "city": "320600",
       "post": "整治施工员",
       "cert": "无",
       "certExp": "",
@@ -4594,7 +4625,7 @@ window.DB = {
       "name": "杨佳",
       "unit": "U005",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "320100",
       "post": "整治施工员",
       "cert": "登高证",
       "certExp": "2027-04-04",
@@ -4607,7 +4638,7 @@ window.DB = {
       "name": "朱华",
       "unit": "U005",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "321100",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2027-02-03",
@@ -4620,7 +4651,7 @@ window.DB = {
       "name": "石霞",
       "unit": "U005",
       "ptype": "rectify",
-      "city": "320500",
+      "city": "320400",
       "post": "安全员",
       "cert": "安全员证",
       "certExp": "2028-04-07",
@@ -8182,7 +8213,7 @@ window.DB = {
       "name": "叶梅",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "320700",
+      "city": "321300",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2028-03-22",
@@ -8195,7 +8226,7 @@ window.DB = {
       "name": "夏康",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "320700",
+      "city": "321300",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2026-03-27",
@@ -8208,7 +8239,7 @@ window.DB = {
       "name": "江建国",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "320700",
+      "city": "321300",
       "post": "资料员",
       "cert": "电工证",
       "certExp": "2028-05-16",
@@ -8221,7 +8252,7 @@ window.DB = {
       "name": "顾鹏",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "320800",
+      "city": "320700",
       "post": "整治施工员",
       "cert": "登高证",
       "certExp": "2027-04-23",
@@ -8234,7 +8265,7 @@ window.DB = {
       "name": "李武",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "320800",
+      "city": "320700",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2027-09-07",
@@ -8247,7 +8278,7 @@ window.DB = {
       "name": "范华",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "321300",
+      "city": "320900",
       "post": "焊工",
       "cert": "焊工证",
       "certExp": "2027-07-14",
@@ -8260,7 +8291,7 @@ window.DB = {
       "name": "钟勇",
       "unit": "U020",
       "ptype": "rectify",
-      "city": "321300",
+      "city": "320900",
       "post": "整治施工员",
       "cert": "登高证",
       "certExp": "2028-06-17",
@@ -10468,131 +10499,175 @@ window.DB = {
       {
         "key": "spring",
         "name": "春节",
-        "months": [12, 1, 2],
+        "months": [
+          12,
+          1,
+          2
+        ],
         "detail": "寒假、春节：厂区放假停电提前向运营商报备"
       },
       {
         "key": "lianghui",
         "name": "两会",
-        "months": [3],
+        "months": [
+          3
+        ],
         "detail": "两会期间保障"
       },
       {
         "key": "qingming",
         "name": "清明",
-        "months": [4],
+        "months": [
+          4
+        ],
         "detail": "清明：注意防火"
       },
       {
         "key": "mayday",
         "name": "五一",
-        "months": [5],
+        "months": [
+          5
+        ],
         "detail": "五一假期保障"
       },
       {
         "key": "summer",
         "name": "暑期防汛",
-        "months": [6, 7, 8],
+        "months": [
+          6,
+          7,
+          8
+        ],
         "detail": "暑假：防汛"
       },
       {
         "key": "national",
         "name": "十一",
-        "months": [9, 10],
+        "months": [
+          9,
+          10
+        ],
         "detail": "十一假期保障"
       }
     ]
   },
   "inspection": {
-    "source": "27年.xmind",
-    "note": "巡检执行数据、系统巡检表与隐患明细待接入",
+    "source": "任务维度详情-导出.xls（2026 年 11 月全量巡检任务）/ 27年.xmind / JYC待办.xlsx · 隐患整治、工作进展（11月）",
+    "note": "巡检计划与执行采用 2026 年 11 月全量巡检任务聚合；巡检项逐项结果、隐患明细、放电记录待接入",
     "summary": {
-      "planCount": null,
-      "completionRate": null,
-      "siteCount": null,
-      "inspectorMatch": null
+      "planCount": 52409,
+      "completed": 52404,
+      "completionRate": 0.9999,
+      "siteCount": 44880,
+      "inspectorCount": 729,
+      "signCount": 52136,
+      "signMissing": 273,
+      "signRate": 0.9948,
+      "returnCount": 604,
+      "returnRate": 0.0115,
+      "coverageTarget": 100,
+      "timelinessTarget": 95,
+      "over90Open": null,
+      "majorOver45": null
     },
+    "periodNote": "2026 年 11 月巡检任务，12 月 7 日导出",
     "plans": [
       {
-        "key": "integrated",
-        "name": "综合代维巡检",
-        "frequency": null,
-        "sites": null,
-        "inspectors": null,
-        "systemInspectors": null,
-        "completion": null
+        "name": "抱杆",
+        "tasks": 19268,
+        "sites": 19248,
+        "completion": 0.9999
       },
       {
-        "key": "tower",
-        "name": "铁塔代维巡检",
-        "frequency": null,
-        "sites": null,
-        "inspectors": null,
-        "systemInspectors": null,
-        "completion": null
+        "name": "铁塔",
+        "tasks": 14116,
+        "sites": 14114,
+        "completion": 0.9999
       },
       {
-        "key": "special",
-        "name": "总部 / 省内专项整治",
-        "frequency": null,
-        "sites": null,
-        "inspectors": null,
-        "systemInspectors": null,
-        "completion": null
+        "name": "机房及配套",
+        "tasks": 8076,
+        "sites": 7179,
+        "completion": 0.9999
       },
       {
-        "key": "discharge",
-        "name": "重点站址现场放电",
-        "frequency": "一年 2 次",
-        "sites": null,
-        "inspectors": null,
-        "systemInspectors": null,
-        "completion": null
+        "name": "机柜及配套",
+        "tasks": 5917,
+        "sites": 5903,
+        "completion": 0.9999
       },
       {
-        "key": "specialSite",
-        "name": "退租 / 未交维 / 零异站址",
-        "frequency": "一年 1 次",
-        "sites": null,
-        "inspectors": null,
-        "systemInspectors": null,
-        "completion": null
+        "name": "RRU拉远",
+        "tasks": 2980,
+        "sites": 2907,
+        "completion": 0.9999
+      },
+      {
+        "name": "室内分布",
+        "tasks": 799,
+        "sites": 798,
+        "completion": 0.9999
+      },
+      {
+        "name": "外市电",
+        "tasks": 670,
+        "sites": 670,
+        "completion": 0.9999
+      },
+      {
+        "name": "专项资产盘点",
+        "tasks": 583,
+        "sites": 152,
+        "completion": 0.9999
       }
+    ],
+    "cityDist": [
+      ["苏州", 8159],
+      ["无锡", 5436],
+      ["南京", 5427],
+      ["徐州", 5109],
+      ["南通", 4277],
+      ["常州", 3927],
+      ["盐城", 3372],
+      ["扬州", 3095],
+      ["淮安", 2964],
+      ["泰州", 2838],
+      ["镇江", 2753],
+      ["宿迁", 2636],
+      ["连云港", 2416]
     ],
     "itemGroups": [
       {
-        "key": "integrated",
-        "name": "综合代维",
+        "key": "package",
+        "name": "包封拆除",
         "items": [
-          "动环",
-          "开关电源",
-          "蓄电池",
-          "空调",
-          "接地",
-          "门锁",
-          "孔洞封堵",
-          "交流配电箱",
-          "智能运维"
+          "包封拆除",
+          "包封完整性"
         ]
       },
       {
-        "key": "tower",
-        "name": "铁塔代维",
+        "key": "rust",
+        "name": "全塔除锈防腐（40%及以上）",
         "items": [
-          "塔门",
-          "二次浇筑",
-          "加固",
-          "铁塔整治"
+          "全塔除锈",
+          "防腐",
+          "40%及以上"
         ]
       },
       {
-        "key": "special",
-        "name": "总部 / 省内专项整治",
+        "key": "lower",
+        "name": "铁塔降高",
         "items": [
-          "高空挂载",
-          "高层消防",
-          "包封防腐",
-          "彩钢"
+          "降高"
+        ]
+      },
+      {
+        "key": "other",
+        "name": "其他",
+        "items": [
+          "安全门",
+          "安全绳",
+          "拉线整体更换"
         ]
       }
     ],
@@ -10697,6 +10772,230 @@ window.DB = {
         "低洼",
         "水土流失"
       ]
+    },
+    "hazardFlow": [
+      {
+        "stage": "表内立项",
+        "steps": [
+          "收集需求",
+          "采购上会",
+          "合同执行"
+        ]
+      },
+      {
+        "stage": "评价闭环",
+        "steps": [
+          "隐患录入",
+          "整改",
+          "结果验收"
+        ],
+        "note": "重大隐患 45 天清零；超 90 天未闭环纳入及时率"
+      }
+    ],
+    "progressNotes": [
+      "老旧铁塔：摸排发现 3.5 万座（存量，非已完成整治）；拉线塔排查整治 3464 站，完成比例 100%。",
+      "塔脚螺栓专项整治 4416 个，已完成 4354 个，完成比例 98.60%。",
+      "全省计划铁塔专项检测 1980 个站址，已安排地市检测，按月汇报完成情况。",
+      "“塔安全”随手拍已纳入隐患整治周通报调度。"
+    ],
+    "contractExecution": {
+      "source": "JYC待办.xlsx · 隐患整治（A23:K41）",
+      "currency": "元",
+      "units": [
+        {
+          "no": "CTC-JSJS-2025-000496",
+          "unit": "和勤通信技术有限公司",
+          "amount": 6338545.81,
+          "executed": 1856996.84,
+          "rate": 0.293,
+          "cities": [
+            {
+              "name": "苏州",
+              "executed": 491443.3,
+              "package": 46028.52,
+              "rust": 77646.6,
+              "lower": 11153.2,
+              "other": 356614.98,
+              "rate": 0.0775
+            },
+            {
+              "name": "无锡",
+              "executed": 428471.54,
+              "package": 52804.4,
+              "rust": 290268.14,
+              "lower": 0,
+              "other": 85399,
+              "rate": 0.0676
+            },
+            {
+              "name": "南通",
+              "executed": 937082,
+              "package": 28700.56,
+              "rust": 807608.8,
+              "lower": 812.28,
+              "other": 99958.25,
+              "rate": 0.1478
+            }
+          ],
+          "items": {
+            "package": 127533.48,
+            "rust": 1175523.54,
+            "lower": 11965.48,
+            "other": 541972.23
+          }
+        },
+        {
+          "no": "CTC-JSJS-2025-000494",
+          "unit": "广东长实通信科技有限公司",
+          "amount": 4001484.87,
+          "executed": 2719263.3,
+          "rate": 0.6796,
+          "cities": [
+            {
+              "name": "南京",
+              "executed": 556938.7,
+              "package": 130951.93,
+              "rust": null,
+              "lower": 14214.76,
+              "other": 411772.01,
+              "rate": 0.1392
+            },
+            {
+              "name": "镇江",
+              "executed": 342552.44,
+              "package": 46899.32,
+              "rust": null,
+              "lower": null,
+              "other": 295653.12,
+              "rate": 0.0856
+            },
+            {
+              "name": "常州",
+              "executed": 1819772.16,
+              "package": 1322175.28,
+              "rust": null,
+              "lower": null,
+              "other": 497596.88,
+              "rate": 0.4548
+            }
+          ],
+          "items": {
+            "package": 1500026.53,
+            "rust": null,
+            "lower": 14214.76,
+            "other": 1205022.01
+          }
+        },
+        {
+          "no": "CTC-JSJS-2025-000492",
+          "unit": "润建股份有限公司",
+          "amount": 3876651.4,
+          "executed": 1863232.3,
+          "rate": 0.4806,
+          "cities": [
+            {
+              "name": "扬州",
+              "executed": 553436.76,
+              "package": 262367.32,
+              "rust": 239362.95,
+              "lower": null,
+              "other": 51706.49,
+              "rate": 0.1428
+            },
+            {
+              "name": "泰州",
+              "executed": 1112746.88,
+              "package": 530022.69,
+              "rust": 256789.84,
+              "lower": null,
+              "other": 325934.35,
+              "rate": 0.287
+            },
+            {
+              "name": "淮安",
+              "executed": 197048.66,
+              "package": 136422.68,
+              "rust": null,
+              "lower": 36280.66,
+              "other": 24345.32,
+              "rate": 0.0508
+            }
+          ],
+          "items": {
+            "package": 928812.69,
+            "rust": 496152.79,
+            "lower": 36280.66,
+            "other": 401986.16
+          }
+        },
+        {
+          "no": "CTC-JSJS-2025-000499",
+          "unit": "河北奥源金属结构有限公司",
+          "amount": 3045158.3,
+          "executed": 3670736.83,
+          "rate": 1.2054,
+          "cities": [
+            {
+              "name": "徐州",
+              "executed": 1405711.35,
+              "package": 528128.9,
+              "rust": 18075.15,
+              "lower": 4111.06,
+              "other": 855396.24,
+              "rate": 0.4616
+            },
+            {
+              "name": "宿迁",
+              "executed": 1282927.28,
+              "package": 226128.72,
+              "rust": 24284.63,
+              "lower": 6640.49,
+              "other": 1025873.44,
+              "rate": 0.4213
+            },
+            {
+              "name": "连云港",
+              "executed": 461375.96,
+              "package": 440193.26,
+              "rust": 21182.7,
+              "lower": null,
+              "other": null,
+              "rate": 0.1515
+            },
+            {
+              "name": "盐城",
+              "executed": 520722.24,
+              "package": 50389.21,
+              "rust": 28036.96,
+              "lower": 2616.17,
+              "other": 439679.9,
+              "rate": 0.171
+            }
+          ],
+          "items": {
+            "package": 1244840.09,
+            "rust": 91579.44,
+            "lower": 13367.72,
+            "other": 2320949.58
+          }
+        }
+      ],
+      "total": {
+        "amount": 17261840.38,
+        "executed": 10110229.27,
+        "rate": 0.5857,
+        "items": {
+          "package": 3801212.79,
+          "rust": 1763255.77,
+          "lower": 75828.62,
+          "other": 4469929.98
+        }
+      },
+      "notes": [
+        "包封拆除 ≠ 拆塔。",
+        "合同执行比例 ≠ 隐患排查覆盖率 / 整治完成率。"
+      ],
+      "dataNote": "和勤南通源表分项合计 937,079.89 元，执行金额 937,082.00 元，相差 2.11 元；按源表原值展示，未做调整。"
     }
   },
   "outage": {
@@ -10769,8 +11068,8 @@ window.DB = {
     "records": []
   },
   "check": {
-    "source": "27年.xmind",
-    "note": "检查记录与整改明细待接入；关注清单复用 inspection.focus",
+    "source": "27年.xmind / JYC待办.xlsx · 工作进展（11月）",
+    "note": "检查记录与整改明细待接入；检查要点与11月进展来自原表",
     "summary": {
       "records": null,
       "issues": null
@@ -10796,31 +11095,122 @@ window.DB = {
       "closed": null,
       "overdue": null,
       "items": []
-    }
+    },
+    "focusItems": [
+      {
+        "name": "隐患整治",
+        "items": [
+          "重大隐患 45 天内闭环",
+          "超 90 天隐患闭环及时率",
+          "老旧铁塔排查整治",
+          "隐患整治周通报"
+        ]
+      },
+      {
+        "name": "作业现场",
+        "items": [
+          "高危作业分级审批",
+          "高危作业全量视频连线",
+          "双打卡检查：运维 ≥2%、PMS ≥3%"
+        ]
+      },
+      {
+        "name": "交维验收",
+        "items": [
+          "一体 / 两翼交维规范",
+          "交维问题台账",
+          "四不两直"
+        ]
+      },
+      {
+        "name": "工程质量",
+        "items": [
+          "拆塔拆站",
+          "铁塔整治",
+          "外电整治",
+          "有限空间"
+        ]
+      }
+    ],
+    "progressNotes": [
+      "上半年总部质监部检查 94 个项目，发现 3 个项目存在问题，已全部整改。",
+      "9 月以来线上检查发现问题 5 个，建立靶向清单 5 个；倒查 5 个（已完成 5 个），其中管理履职 4 个、现场校验 1 个。"
+    ]
   },
   "special": {
     "source": "27年.xmind",
     "note": "专项计划、进度、完成率、责任单位与合同费用待接入",
     "items": [
-      { "key": "lightning", "name": "防雷检测", "plan": null, "progress": null, "completionRate": null, "owner": null, "contractId": null, "contractCost": null },
-      { "key": "tower-test", "name": "铁塔检测", "plan": null, "progress": null, "completionRate": null, "owner": null, "contractId": null, "contractCost": null },
-      { "key": "ac-clean", "name": "空调清洗", "plan": null, "progress": null, "completionRate": null, "owner": null, "contractId": null, "contractCost": null },
-      { "key": "modify", "name": "维改", "plan": null, "progress": null, "completionRate": null, "owner": null, "contractId": null, "contractCost": null },
-      { "key": "co-maintain", "name": "共维业务", "plan": null, "progress": null, "completionRate": null, "owner": null, "contractId": null, "contractCost": null }
+      {
+        "key": "lightning",
+        "name": "防雷检测",
+        "plan": null,
+        "progress": null,
+        "completionRate": null,
+        "owner": null,
+        "contractId": null,
+        "contractCost": null
+      },
+      {
+        "key": "tower-test",
+        "name": "铁塔检测",
+        "plan": null,
+        "progress": null,
+        "completionRate": null,
+        "owner": null,
+        "contractId": null,
+        "contractCost": null
+      },
+      {
+        "key": "ac-clean",
+        "name": "空调清洗",
+        "plan": null,
+        "progress": null,
+        "completionRate": null,
+        "owner": null,
+        "contractId": null,
+        "contractCost": null
+      },
+      {
+        "key": "modify",
+        "name": "维改",
+        "plan": null,
+        "progress": null,
+        "completionRate": null,
+        "owner": null,
+        "contractId": null,
+        "contractCost": null
+      },
+      {
+        "key": "co-maintain",
+        "name": "共维业务",
+        "plan": null,
+        "progress": null,
+        "completionRate": null,
+        "owner": null,
+        "contractId": null,
+        "contractCost": null
+      }
     ]
   },
   "emergency": {
     "source": "27年.xmind",
     "note": "发电、上站时效、人车油机复用 outage.emergency；演练记录待接入",
     "drillTypes": [
-      { "key": "flood", "name": "防汛演练" },
-      { "key": "blind", "name": "双盲演练" }
+      {
+        "key": "flood",
+        "name": "防汛演练"
+      },
+      {
+        "key": "blind",
+        "name": "双盲演练"
+      }
     ],
     "drills": []
   },
   "handover": {
-    "source": "27年.xmind",
-    "note": "交维表、现场问题限期整改、绿色/邮件交维例外与被动验收反馈待接入",
+    "source": "27年.xmind / JYC待办.xlsx · 工作进展（11月）",
+    "note": "交维表、例外与被动验收明细待接入；2026年交维验收进展来自工作进展表",
     "summary": {
       "sites": null,
       "openIssues": null,
@@ -10829,7 +11219,11 @@ window.DB = {
     },
     "records": [],
     "exceptions": [],
-    "feedback": []
+    "feedback": [],
+    "progressNotes": [
+      "一体：2026年以来审核累计排查各类问题 605 项，现已全量完成整改。",
+      "两翼：2026年智联设备新入网 4651 个，发现 181 个问题，整改完成率 100%；能源设备不符合交维规范 7632 个，整改完成率 100%。"
+    ]
   },
   "sites": {
     "source": "27年.xmind",
@@ -10837,54 +11231,1923 @@ window.DB = {
     "items": []
   },
   "resources": {
-    "source": "27年.xmind",
-    "note": "组织队伍与装备资源待接入；证件复用 staff，代维通讯录复用 units",
+    "source": "27年.xmind / JYC待办.xlsx · 代维、分地市、分区域、工作进展（11月）",
+    "note": "单位与区县配置来自分区域表；持证目标来自评价细则与工作进展；装备、组织人数待接入",
     "org": {
       "towerSide": [
-        { "role": "省公司管理", "scope": null, "owner": null },
-        { "role": "地市管理员", "scope": null, "owner": null },
-        { "role": "区域建维经理", "scope": null, "owner": null }
+        {
+          "role": "省公司管理",
+          "scope": null,
+          "owner": null
+        },
+        {
+          "role": "地市管理员",
+          "scope": null,
+          "owner": null
+        },
+        {
+          "role": "区域建维经理",
+          "scope": null,
+          "owner": null
+        }
       ],
       "partnerSide": [
-        { "role": "省办管理", "scope": null, "headcount": null, "outsourced": null },
-        { "role": "地市项目经理", "scope": null, "headcount": null, "outsourced": null },
-        { "role": "维护队伍", "scope": null, "headcount": null, "outsourced": null }
+        {
+          "role": "省办管理",
+          "scope": null,
+          "headcount": null,
+          "outsourced": null
+        },
+        {
+          "role": "地市项目经理",
+          "scope": null,
+          "headcount": null,
+          "outsourced": null
+        },
+        {
+          "role": "维护队伍",
+          "scope": null,
+          "headcount": null,
+          "outsourced": null
+        }
       ]
     },
     "equipment": [
-      { "key": "generator", "name": "油机", "count": null, "unit": "台", "basis": null, "distance": null, "arrival": null },
-      { "key": "vehicle", "name": "车辆", "count": null, "unit": "辆", "basis": null, "distance": null, "arrival": null },
-      { "key": "spare", "name": "备品备件", "count": null, "unit": "套", "basis": "按站点 1.5%", "distance": null, "arrival": null },
-      { "key": "warehouse", "name": "仓库 / 办事处", "count": null, "unit": "个", "basis": null, "distance": null, "arrival": null }
+      {
+        "key": "generator",
+        "name": "油机",
+        "count": null,
+        "unit": "台",
+        "basis": null,
+        "distance": null,
+        "arrival": null
+      },
+      {
+        "key": "vehicle",
+        "name": "车辆",
+        "count": null,
+        "unit": "辆",
+        "basis": null,
+        "distance": null,
+        "arrival": null
+      },
+      {
+        "key": "spare",
+        "name": "备品备件",
+        "count": null,
+        "unit": "套",
+        "basis": "按站点 1.5%",
+        "distance": null,
+        "arrival": null
+      },
+      {
+        "key": "warehouse",
+        "name": "仓库 / 办事处",
+        "count": null,
+        "unit": "个",
+        "basis": null,
+        "distance": null,
+        "arrival": null
+      }
     ],
     "contacts": {
       "province": [
-        { "org": "省公司", "role": null, "name": null, "phone": null }
+        {
+          "org": "省公司",
+          "role": null,
+          "name": null,
+          "phone": null
+        }
       ],
       "city": []
-    }
+    },
+    "regionAssignments": [
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "金坛区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王鲲",
+        "integratedPhone": "153****8063",
+        "subcontract": "是",
+        "subPm": "张翔",
+        "subPhone": "189****8476",
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "韩飞",
+        "towerPhone": "138****0678",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "溧阳市",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王鲲",
+        "integratedPhone": "153****8063",
+        "subcontract": "是",
+        "subPm": "李振兴",
+        "subPhone": "153****6002",
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "韩飞",
+        "towerPhone": "138****0678",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "天宁区",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "颉艳萍",
+        "integratedPhone": "180****4186",
+        "subcontract": "是",
+        "subPm": "展军",
+        "subPhone": "139****0801",
+        "tower": "润建股份有限公司",
+        "towerPm": "孔存款",
+        "towerPhone": "158****3572",
+        "towerSubcontract": "是",
+        "towerSubPm": "祖伟康",
+        "towerSubPhone": "136****6759"
+      },
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "武进区",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "颉艳萍",
+        "integratedPhone": "180****4186",
+        "subcontract": "是",
+        "subPm": "李科",
+        "subPhone": "134****5110",
+        "tower": "润建股份有限公司",
+        "towerPm": "孔存款",
+        "towerPhone": "158****3572",
+        "towerSubcontract": "是",
+        "towerSubPm": "祖伟康",
+        "towerSubPhone": "136****6759"
+      },
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "新北区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王鲲",
+        "integratedPhone": "153****8063",
+        "subcontract": "是",
+        "subPm": "秦志强",
+        "subPhone": "135****7526",
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "韩飞",
+        "towerPhone": "138****0678",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320400",
+        "city": "常州",
+        "district": "钟楼区",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "颉艳萍",
+        "integratedPhone": "180****4186",
+        "subcontract": "是",
+        "subPm": "展军",
+        "subPhone": "139****0801",
+        "tower": "润建股份有限公司",
+        "towerPm": "孔存款",
+        "towerPhone": "158****3572",
+        "towerSubcontract": "是",
+        "towerSubPm": "祖伟康",
+        "towerSubPhone": "136****6759"
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "洪泽县",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "逢建广",
+        "integratedPhone": "182****5678",
+        "subcontract": "是",
+        "subPm": "李建",
+        "subPhone": "153****5718",
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "周富贵",
+        "towerPhone": "138****5550",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "淮安区",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "逢建广",
+        "integratedPhone": "182****5678",
+        "subcontract": "是",
+        "subPm": "王千",
+        "subPhone": "133****7677",
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "周富贵",
+        "towerPhone": "138****5550",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "淮阴区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王臻",
+        "integratedPhone": "173****0123",
+        "subcontract": "是",
+        "subPm": "杨恒",
+        "subPhone": "151****6696",
+        "tower": "杭州纵横通信股份有限公司",
+        "towerPm": null,
+        "towerPhone": null,
+        "towerSubcontract": "是",
+        "towerSubPm": "沈雷",
+        "towerSubPhone": "153****7879"
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "金湖县",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "逢建广",
+        "integratedPhone": "182****5678",
+        "subcontract": "是",
+        "subPm": "何金龙",
+        "subPhone": "152****2588",
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "周富贵",
+        "towerPhone": "138****5550",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "涟水县",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王臻",
+        "integratedPhone": "173****0123",
+        "subcontract": "是",
+        "subPm": "刘伟",
+        "subPhone": "182****2802",
+        "tower": "杭州纵横通信股份有限公司",
+        "towerPm": null,
+        "towerPhone": null,
+        "towerSubcontract": "是",
+        "towerSubPm": "沈雷",
+        "towerSubPhone": "153****7879"
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "清河区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王臻",
+        "integratedPhone": "173****0123",
+        "subcontract": "是",
+        "subPm": "何东海",
+        "subPhone": "156****8999",
+        "tower": "杭州纵横通信股份有限公司",
+        "towerPm": null,
+        "towerPhone": null,
+        "towerSubcontract": "是",
+        "towerSubPm": "沈雷",
+        "towerSubPhone": "153****7879"
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "清浦区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "王臻",
+        "integratedPhone": "173****0123",
+        "subcontract": "是",
+        "subPm": "何东海",
+        "subPhone": "156****8999",
+        "tower": "杭州纵横通信股份有限公司",
+        "towerPm": null,
+        "towerPhone": null,
+        "towerSubcontract": "是",
+        "towerSubPm": "沈雷",
+        "towerSubPhone": "153****7879"
+      },
+      {
+        "cityCode": "320800",
+        "city": "淮安",
+        "district": "盱眙县",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "逢建广",
+        "integratedPhone": "182****5678",
+        "subcontract": "是",
+        "subPm": "李亮",
+        "subPhone": "199****1823",
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "周富贵",
+        "towerPhone": "138****5550",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "东海县",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "王梓安",
+        "integratedPhone": "177****0210",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "武汉力豪通信科技有限公司",
+        "towerPm": "刘明",
+        "towerPhone": "183****3455",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "赣榆区",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "王梓安",
+        "integratedPhone": "177****0210",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "武汉力豪通信科技有限公司",
+        "towerPm": "刘明",
+        "towerPhone": "183****3455",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "连云区",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "王梓安",
+        "integratedPhone": "177****0210",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "武汉力豪通信科技有限公司",
+        "towerPm": "刘明",
+        "towerPhone": "183****3455",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "灌南县",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "冯贵明",
+        "integratedPhone": "136****7230",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "唐小华",
+        "towerPhone": "139****0653",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "灌云县",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "冯贵明",
+        "integratedPhone": "136****7230",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "唐小华",
+        "towerPhone": "139****0653",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320700",
+        "city": "连云港",
+        "district": "海州区",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "冯贵明",
+        "integratedPhone": "136****7230",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "唐小华",
+        "towerPhone": "139****0653",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "高淳区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "邵光明",
+        "integratedPhone": "162****6632",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "陈樑",
+        "towerPhone": "187****6000",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "鼓楼区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "高原",
+        "integratedPhone": "180****3032",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "陈樑",
+        "towerPhone": "187****6000",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "建邺区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "卞寅",
+        "integratedPhone": "158****9353",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "冯雄飞",
+        "towerPhone": "139****3485",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "江宁区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "邵光明",
+        "integratedPhone": "162****6632",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "杨瑞",
+        "towerPhone": "188****9397",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "溧水区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "邵光明",
+        "integratedPhone": "162****6632",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "陈樑",
+        "towerPhone": "187****6000",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "六合区",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "卞寅",
+        "integratedPhone": "158****9353",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "冯雄飞",
+        "towerPhone": "139****3485",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "浦口区",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "卞寅",
+        "integratedPhone": "158****9353",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "冯雄飞",
+        "towerPhone": "139****3485",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "栖霞区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "高原",
+        "integratedPhone": "180****3032",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "陈樑",
+        "towerPhone": "187****6000",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "秦淮区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "高原",
+        "integratedPhone": "180****3032",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "杨瑞",
+        "towerPhone": "188****9397",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "玄武区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "高原",
+        "integratedPhone": "180****3032",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "杨瑞",
+        "towerPhone": "188****9397",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320100",
+        "city": "南京",
+        "district": "雨花台区",
+        "integrated": "赛尔通信服务技术股份有限公司",
+        "integratedPm": "高原",
+        "integratedPhone": "180****3032",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "冯雄飞",
+        "towerPhone": "139****3485",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "崇川区",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "火森",
+        "integratedPhone": "159****2533",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "耿军",
+        "towerPhone": "180****2569",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "港闸区",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "任震宇",
+        "integratedPhone": "139****6396",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "张大勇",
+        "towerPhone": "137****5274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "海安县",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "肖兵",
+        "integratedPhone": "159****7386",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "李少川",
+        "towerPhone": "185****5110",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "海门市",
+        "integrated": "超讯通信股份有限公司",
+        "integratedPm": "刘永欢",
+        "integratedPhone": "189****8830",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "吕壮",
+        "towerPhone": "137****1850",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "开发区",
+        "integrated": "超讯通信股份有限公司",
+        "integratedPm": "崔峰",
+        "integratedPhone": "138****7919",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "陆超",
+        "towerPhone": "135****8484",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "启东市",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "沙海军",
+        "integratedPhone": "138****7369",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "章震",
+        "towerPhone": "178****7378",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "如东县",
+        "integrated": "超讯通信股份有限公司",
+        "integratedPm": "韦伟",
+        "integratedPhone": "139****2602",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "郭亚鹏",
+        "towerPhone": "187****0912",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "如皋市",
+        "integrated": "嘉环科技股份有限公司",
+        "integratedPm": "杜新华",
+        "integratedPhone": "159****2533",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "尤海燕",
+        "towerPhone": "151****1691",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320600",
+        "city": "南通",
+        "district": "通州区",
+        "integrated": "超讯通信股份有限公司",
+        "integratedPm": "吴鹏",
+        "integratedPhone": "151****0084",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "方缪生",
+        "towerPhone": "157****2723",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "常熟市",
+        "integrated": "和勤通信技术有限公司",
+        "integratedPm": "潘国",
+        "integratedPhone": "158****7279",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "温正伟",
+        "towerPhone": "137****1250",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "姑苏区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "王祥坤",
+        "integratedPhone": "156****5678",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "朱海峰",
+        "towerPhone": "151****8260",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "虎丘区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "王祥坤",
+        "integratedPhone": "156****5678",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "朱海峰",
+        "towerPhone": "151****8260",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "昆山市",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "梁海",
+        "integratedPhone": "183****8009",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮建技术有限公司",
+        "towerPm": "蒋建勇",
+        "towerPhone": "177****8080",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "太仓市",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "梁海",
+        "integratedPhone": "183****8009",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮建技术有限公司",
+        "towerPm": "蒋建勇",
+        "towerPhone": "177****8080",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "吴江区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "蒋建勇",
+        "integratedPhone": "177****8080",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "朱海峰",
+        "towerPhone": "151****8260",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "吴中区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "蒋建勇",
+        "integratedPhone": "177****8080",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "朱海峰",
+        "towerPhone": "151****8260",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "相城区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "王祥坤",
+        "integratedPhone": "156****5678",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "温正伟",
+        "towerPhone": "137****1250",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "园区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "王祥坤",
+        "integratedPhone": "156****5678",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮建技术有限公司",
+        "towerPm": "蒋建勇",
+        "towerPhone": "177****8080",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320500",
+        "city": "苏州",
+        "district": "张家港市",
+        "integrated": "和勤通信技术有限公司",
+        "integratedPm": "潘国",
+        "integratedPhone": "158****7279",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "温正伟",
+        "towerPhone": "137****1250",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "高港区",
+        "integrated": "广东长实通信科技有限公司",
+        "integratedPm": "徐进",
+        "integratedPhone": "159****1228",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "恽剑",
+        "towerPhone": "139****5567",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "海陵区",
+        "integrated": "广东长实通信科技有限公司",
+        "integratedPm": "徐进",
+        "integratedPhone": "159****1228",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "恽剑",
+        "towerPhone": "139****5567",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "姜堰区",
+        "integrated": "广东长实通信科技有限公司",
+        "integratedPm": "宗雨",
+        "integratedPhone": "133****3907",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "恽剑",
+        "towerPhone": "139****5567",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "靖江市",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "韩万里",
+        "integratedPhone": "180****8652",
+        "subcontract": "是",
+        "subPm": "曹先",
+        "subPhone": "136****7528",
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "张治平",
+        "towerPhone": "139****6433",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "泰兴市",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "韩万里",
+        "integratedPhone": "180****8652",
+        "subcontract": "是",
+        "subPm": "叶俊",
+        "subPhone": "139****0822",
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "张治平",
+        "towerPhone": "139****6433",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321200",
+        "city": "泰州",
+        "district": "兴化市",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "韩万里",
+        "integratedPhone": "180****8652",
+        "subcontract": "是",
+        "subPm": "吴仁兵",
+        "subPhone": "180****8316",
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "张治平",
+        "towerPhone": "139****6433",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "北塘区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陆剑波",
+        "integratedPhone": "139****6339",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "滨湖区",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "张晓晖",
+        "integratedPhone": "138****3618",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "崇安区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陆剑波",
+        "integratedPhone": "139****6339",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "惠山区",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "张晓晖",
+        "integratedPhone": "138****3618",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "曹健",
+        "towerPhone": "137****6633",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "江阴市",
+        "integrated": "海纳实业控股集团有限公司",
+        "integratedPm": "吕峰",
+        "integratedPhone": "180****6525",
+        "subcontract": "是",
+        "subPm": "待补充",
+        "subPhone": null,
+        "tower": "和勤通信技术有限公司",
+        "towerPm": "曹健",
+        "towerPhone": "137****6633",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "南长区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陆剑波",
+        "integratedPhone": "139****6339",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "锡山区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陆剑波",
+        "integratedPhone": "139****6339",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "新吴区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陆剑波",
+        "integratedPhone": "139****6339",
+        "subcontract": "是",
+        "subPm": "待补充",
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "杨春峰",
+        "towerPhone": "178****1773",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320200",
+        "city": "无锡",
+        "district": "宜兴市",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "吕斌",
+        "integratedPhone": "138****1118",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "超讯通信股份有限公司",
+        "towerPm": "崔业燊",
+        "towerPhone": "151****3626",
+        "towerSubcontract": "是",
+        "towerSubPm": "待补充",
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321300",
+        "city": "宿迁",
+        "district": "沭阳县",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陈伟",
+        "integratedPhone": "151****2888",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮建技术有限公司",
+        "towerPm": "曹露",
+        "towerPhone": "138****7155",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321300",
+        "city": "宿迁",
+        "district": "泗洪县",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "徐帅",
+        "integratedPhone": "183****4667",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "靳伟",
+        "towerPhone": "159****5300",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321300",
+        "city": "宿迁",
+        "district": "泗阳县",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "徐帅",
+        "integratedPhone": "183****4667",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "靳伟",
+        "towerPhone": "159****5300",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321300",
+        "city": "宿迁",
+        "district": "宿城区",
+        "integrated": "江苏十方通信股份有限公司",
+        "integratedPm": "徐帅",
+        "integratedPhone": "183****4667",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "靳伟",
+        "towerPhone": "159****5300",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321300",
+        "city": "宿迁",
+        "district": "宿豫区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "陈伟",
+        "integratedPhone": "151****2888",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮建技术有限公司",
+        "towerPm": "曹露",
+        "towerPhone": "138****7155",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "丰县",
+        "integrated": "天津京信通信系统有限公司",
+        "integratedPm": "李静静",
+        "integratedPhone": "173****9000",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "渠慎波",
+        "towerPhone": "139****1274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "鼓楼区1",
+        "integrated": "天津京信通信系统有限公司",
+        "integratedPm": "李静静",
+        "integratedPhone": "173****9000",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "渠慎波",
+        "towerPhone": "139****1274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "贾汪区",
+        "integrated": "天津京信通信系统有限公司",
+        "integratedPm": "李静静",
+        "integratedPhone": "173****9000",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "渠慎波",
+        "towerPhone": "139****1274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "沛县",
+        "integrated": "天津京信通信系统有限公司",
+        "integratedPm": "李静静",
+        "integratedPhone": "173****9000",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "渠慎波",
+        "towerPhone": "139****1274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "邳州市",
+        "integrated": "中通建技术有限公司",
+        "integratedPm": "马继勇",
+        "integratedPhone": "151****0069",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "邱宜龙",
+        "towerPhone": "188****2662",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "泉山区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "程彪",
+        "integratedPhone": "133****2555",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "邱宜龙",
+        "towerPhone": "188****2662",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "睢宁县",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "程彪",
+        "integratedPhone": "133****2555",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "邱宜龙",
+        "towerPhone": "188****2662",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "铜山区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "程彪",
+        "integratedPhone": "133****2555",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "嘉环科技股份有限公司",
+        "towerPm": "渠慎波",
+        "towerPhone": "139****1274",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "新沂市",
+        "integrated": "中通建技术有限公司",
+        "integratedPm": "马继勇",
+        "integratedPhone": "151****0069",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "邱宜龙",
+        "towerPhone": "188****2662",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320300",
+        "city": "徐州",
+        "district": "云龙区",
+        "integrated": "中通建技术有限公司",
+        "integratedPm": "马继勇",
+        "integratedPhone": "151****0069",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "电联工程技术股份有限公司",
+        "towerPm": "邱宜龙",
+        "towerPhone": "188****2662",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "滨海县",
+        "integrated": "河南省通信工程局有限责任公司",
+        "integratedPm": "刘正军",
+        "integratedPhone": "156****6345",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "陈永春",
+        "towerPhone": "153****3988",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "大丰区",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "李豪杰",
+        "integratedPhone": "139****2675",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "严正勇",
+        "towerPhone": "199****2333",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "东台市",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "李豪杰",
+        "integratedPhone": "139****2675",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "严正勇",
+        "towerPhone": "199****2333",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "阜宁县",
+        "integrated": "河南省通信工程局有限责任公司",
+        "integratedPm": "刘正军",
+        "integratedPhone": "156****6345",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "陈永春",
+        "towerPhone": "153****3988",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "建湖县",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "刘国军",
+        "integratedPhone": "188****3108",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "陈永春",
+        "towerPhone": "153****3988",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "射阳县",
+        "integrated": "中国通信建设第四工程局有限公司",
+        "integratedPm": "李豪杰",
+        "integratedPhone": "139****2675",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "陈永春",
+        "towerPhone": "153****3988",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "亭湖区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "刘国军",
+        "integratedPhone": "188****3108",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "严正勇",
+        "towerPhone": "199****2333",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "响水县",
+        "integrated": "河南省通信工程局有限责任公司",
+        "integratedPm": "刘正军",
+        "integratedPhone": "156****6345",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "陈永春",
+        "towerPhone": "153****3988",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "320900",
+        "city": "盐城",
+        "district": "盐都区",
+        "integrated": "中邮建技术有限公司",
+        "integratedPm": "刘国军",
+        "integratedPhone": "188****3108",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "严正勇",
+        "towerPhone": "199****2333",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "宝应县",
+        "integrated": "中时讯通信建设有限公司",
+        "integratedPm": "郦宝鹏",
+        "integratedPhone": "152****2215",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "赖志伟",
+        "towerPhone": "189****7169",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "高邮市",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "刘祥",
+        "integratedPhone": "139****3759",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "吴佳炜",
+        "towerPhone": "159****3402",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "广陵区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "刘祥",
+        "integratedPhone": "139****3759",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "吴佳炜",
+        "towerPhone": "159****3402",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "邗江区",
+        "integrated": "中时讯通信建设有限公司",
+        "integratedPm": "郦宝鹏",
+        "integratedPhone": "152****2215",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "赖志伟",
+        "towerPhone": "189****7169",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "江都区",
+        "integrated": "润建股份有限公司",
+        "integratedPm": "刘祥",
+        "integratedPhone": "139****3759",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "吴佳炜",
+        "towerPhone": "159****3402",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321000",
+        "city": "扬州",
+        "district": "仪征市",
+        "integrated": "中时讯通信建设有限公司",
+        "integratedPm": "郦宝鹏",
+        "integratedPhone": "152****2215",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "中邮科通信技术股份有限公司",
+        "towerPm": "赖志伟",
+        "towerPhone": "189****7169",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "丹徒区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "朱鹏程",
+        "integratedPhone": "180****9595",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "韩俊峰",
+        "towerPhone": "134****8215",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "丹阳市",
+        "integrated": "和勤通信技术有限公司",
+        "integratedPm": "张政",
+        "integratedPhone": "151****9581",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "鲍迪",
+        "towerPhone": "175****3224",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "京口区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "朱鹏程",
+        "integratedPhone": "180****9595",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "韩俊峰",
+        "towerPhone": "134****8215",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "句容市",
+        "integrated": "和勤通信技术有限公司",
+        "integratedPm": "张政",
+        "integratedPhone": "151****9581",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "润建股份有限公司",
+        "towerPm": "鲍迪",
+        "towerPhone": "175****3224",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "润州区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "朱鹏程",
+        "integratedPhone": "180****9595",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "韩俊峰",
+        "towerPhone": "134****8215",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "扬中市",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "朱鹏程",
+        "integratedPhone": "180****9595",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "韩俊峰",
+        "towerPhone": "134****8215",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      },
+      {
+        "cityCode": "321100",
+        "city": "镇江",
+        "district": "镇江新区",
+        "integrated": "中通服网盈科技有限公司",
+        "integratedPm": "朱鹏程",
+        "integratedPhone": "180****9595",
+        "subcontract": "否",
+        "subPm": null,
+        "subPhone": null,
+        "tower": "广东长实通信科技有限公司",
+        "towerPm": "韩俊峰",
+        "towerPhone": "134****8215",
+        "towerSubcontract": "否",
+        "towerSubPm": null,
+        "towerSubPhone": null
+      }
+    ],
+    "certRequirements": [
+      {
+        "name": "一体业务初级认证",
+        "target": "100%"
+      },
+      {
+        "name": "一体业务中级认证",
+        "target": "85%"
+      },
+      {
+        "name": "两翼业务技能认证",
+        "target": "50%"
+      },
+      {
+        "name": "特种作业人员持证",
+        "target": "100%"
+      },
+      {
+        "name": "专兼职安全管理人员持证",
+        "target": "100%"
+      }
+    ],
+    "certProgress": [
+      {
+        "name": "安全管理人员",
+        "value": "专职 0 人 / 兼职 14 人；持证 14 人，持证率 100%"
+      },
+      {
+        "name": "特种作业证",
+        "value": "登高证累计 127 人；电工证累计 119 人"
+      },
+      {
+        "name": "专项培训",
+        "value": "组织特种作业认证培训 2 次"
+      }
+    ]
   },
   "quality": {
     "source": "27年.xmind",
     "note": "工单质检与及时率待接入",
     "metrics": [
-      { "key": "double", "name": "安全双打卡", "value": null, "target": null, "source": "运维监控系统 / PMS" },
-      { "key": "inspection", "name": "巡检工单", "value": null, "target": null, "source": "运维监控系统" },
-      { "key": "hazard", "name": "隐患工单及时率", "value": null, "target": null, "source": "运维监控系统" }
+      {
+        "key": "double",
+        "name": "安全双打卡",
+        "value": null,
+        "target": null,
+        "source": "运维监控系统 / PMS"
+      },
+      {
+        "key": "inspection",
+        "name": "巡检工单",
+        "value": null,
+        "target": null,
+        "source": "运维监控系统"
+      },
+      {
+        "key": "hazard",
+        "name": "隐患工单及时率",
+        "value": null,
+        "target": null,
+        "source": "运维监控系统"
+      }
     ],
     "records": []
   },
   "score12": {
-    "source": "27年.xmind",
-    "note": "12分记分记录待接入",
-    "summary": { "units": null, "deducted": null, "warnings": null },
+    "source": "27年.xmind / JYC待办.xlsx · 工作进展（11月）",
+    "note": "累计记分与扣罚来自工作进展表；记分明细待接入",
+    "summary": {
+      "units": null,
+      "deducted": 146,
+      "warnings": null,
+      "amount": 22900,
+      "period": "截至2026年11月"
+    },
     "records": []
   },
   "alerts": {
     "source": "27年.xmind",
     "note": "证件与车辆预警待接入；证件台账复用 resources / staff",
-    "credentials": { "expiring": null, "expired": null, "records": [] },
-    "vehicles": { "inspection": null, "insurance": null, "violations": null, "records": [] }
+    "credentials": {
+      "expiring": null,
+      "expired": null,
+      "records": []
+    },
+    "vehicles": {
+      "inspection": null,
+      "insurance": null,
+      "violations": null,
+      "records": []
+    }
   },
   "costs": {
     "source": "27年.xmind",
@@ -10893,41 +13156,279 @@ window.DB = {
     "renewals": [],
     "modifications": [],
     "categories": [
-      { "key": "maintain", "name": "维护维保", "amount": null },
-      { "key": "modify", "name": "维改", "amount": null },
-      { "key": "rectify", "name": "铁塔隐患整治", "amount": null },
-      { "key": "room", "name": "机房机柜", "amount": null, "note": "归综合代维" }
+      {
+        "key": "maintain",
+        "name": "维护维保",
+        "amount": null
+      },
+      {
+        "key": "modify",
+        "name": "维改",
+        "amount": null
+      },
+      {
+        "key": "rectify",
+        "name": "铁塔隐患整治",
+        "amount": null
+      },
+      {
+        "key": "room",
+        "name": "机房机柜",
+        "amount": null,
+        "note": "归综合代维"
+      }
     ],
     "reimbursements": [],
     "monthlyScores": []
   },
   "knowledge": {
-    "source": "27年.xmind",
-    "note": "知识库文档待接入",
+    "source": "JYC待办.xlsx · 链接、评价细则、工作进展（11月）",
+    "note": "文档名称来自原表；部分仅有文档名、没有可用链接，已标注“原文待接入”",
     "categories": [
-      { "key": "safety", "name": "安全" },
-      { "key": "policy", "name": "制度文件" },
-      { "key": "manual", "name": "指导手册" },
-      { "key": "case", "name": "案例经验" }
+      {
+        "key": "safety",
+        "name": "安全"
+      },
+      {
+        "key": "policy",
+        "name": "制度文件"
+      },
+      {
+        "key": "manual",
+        "name": "指导手册"
+      },
+      {
+        "key": "case",
+        "name": "案例经验"
+      }
     ],
-    "documents": []
+    "documents": [
+      {
+        "title": "江苏运维条线事项",
+        "category": "safety",
+        "source": "金山文档",
+        "href": "https://www.kdocs.cn/l/cdG4hffAO1Y2"
+      },
+      {
+        "title": "江源（备忘录）",
+        "category": "safety",
+        "source": "金山文档",
+        "href": "https://www.kdocs.cn/l/ckGUvTeH8UQQ"
+      },
+      {
+        "title": "2026年运维部重点工作",
+        "category": "policy",
+        "source": "总部指标 · 金山文档",
+        "href": "https://www.kdocs.cn/l/cfrmyIzTsNsv"
+      },
+      {
+        "title": "运维条线安全生产治本攻坚“效能提升年”工作开展情况",
+        "category": "policy",
+        "source": "腾讯文档 · 原表未附链接"
+      },
+      {
+        "title": "江苏铁塔运营维护安全生产治本攻坚2026“效能提升年”工作方案",
+        "category": "policy",
+        "source": "工作进展表"
+      },
+      {
+        "title": "江苏铁塔塔类项目交维验收管理办法",
+        "category": "manual",
+        "source": "工作进展表"
+      },
+      {
+        "title": "两翼设备建设与交维标准化手册",
+        "category": "manual",
+        "source": "工作进展表"
+      },
+      {
+        "title": "无人机情况",
+        "category": "manual",
+        "source": "腾讯文档 · 原表未附链接"
+      },
+      {
+        "title": "江苏运维条线创新工作汇总",
+        "category": "case",
+        "source": "腾讯文档 · 原表未附链接"
+      }
+    ]
   },
   "meetings": {
-    "source": "27年.xmind",
-    "note": "地市月度调度、代维例会记录与待办待接入",
-    "monthly": [],
-    "partner": { "exchangeUnits": [], "records": [], "todos": [] }
+    "source": "JYC待办.xlsx · 地市、工作进展（11月）",
+    "note": "AI调度会、省安全例会与活动来自原表；地市重点工作、交流单位与会议明细待接入",
+    "monthly": [
+      {
+        "city": "320100",
+        "month": "11月",
+        "ai": "是",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320200",
+        "month": "11月",
+        "ai": "本次",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320300",
+        "month": "11月",
+        "ai": "是",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320400",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320500",
+        "month": "11月",
+        "ai": "是",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320600",
+        "month": "11月",
+        "ai": "是",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320700",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320800",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "320900",
+        "month": "11月",
+        "ai": "本次",
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "321000",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "321100",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "321200",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      },
+      {
+        "city": "321300",
+        "month": "11月",
+        "ai": null,
+        "focus": null,
+        "status": null
+      }
+    ],
+    "partner": {
+      "exchangeUnits": [],
+      "records": [
+        {
+          "title": "合作伙伴月度现场抽查",
+          "date": "每月",
+          "focus": "每月组织现场抽查 1 次，未发现问题",
+          "status": "已完成"
+        }
+      ],
+      "todos": [
+        {
+          "item": "按季度向总部报送考核结果应用情况",
+          "owner": "省公司",
+          "deadline": "发文后",
+          "status": "待启动"
+        },
+        {
+          "item": "老旧铁塔专项检测按月汇报",
+          "owner": "地市",
+          "deadline": "按月",
+          "status": "进行中"
+        }
+      ]
+    },
+    "safety": {
+      "period": "截至2026年11月",
+      "count": 10,
+      "attendees": 306,
+      "format": "各代维单位省级负责人现场参会，地市安全及代维管理员视频参加",
+      "contents": [
+        "通报各项隐患排查整治工作进展及存在的问题",
+        "学习总部、管局下发的文件及各类警示案例",
+        "安全监管记分及扣罚情况通报"
+      ],
+      "activities": [
+        {
+          "date": "2026-05-12",
+          "title": "全省防汛专项演练",
+          "focus": "配合省通信管理局组织",
+          "status": "已完成"
+        },
+        {
+          "date": "2026-05-27",
+          "title": "上半年安全生产警示教育",
+          "focus": "现场与视频结合；高空、吊装、电工等高风险作业规范及行业事故案例",
+          "status": "已完成"
+        }
+      ]
+    }
   },
   "hqAssessment": {
     "source": "JYC待办.xlsx · 中国铁塔运维条线2026安全生产“效能提升年”评价细则",
     "note": "总分构成、指标定义、评价规则与加扣分口径来自原表；当前值与得分待接入",
     "total": [
-      { "name": "隐患", "score": 30 },
-      { "name": "作业现场", "score": 30 },
-      { "name": "交维", "score": 20 },
-      { "name": "培训", "score": 10 },
-      { "name": "伙伴", "score": 10 },
-      { "name": "加扣分", "score": 5, "adjust": true }
+      {
+        "name": "隐患",
+        "score": 30
+      },
+      {
+        "name": "作业现场",
+        "score": 30
+      },
+      {
+        "name": "交维",
+        "score": 20
+      },
+      {
+        "name": "培训",
+        "score": 10
+      },
+      {
+        "name": "伙伴",
+        "score": 10
+      },
+      {
+        "name": "加扣分",
+        "score": 5,
+        "adjust": true
+      }
     ],
     "indicators": [
       {
@@ -10939,7 +13440,10 @@ window.DB = {
         "cycle": "排查：月度通报，年度考核",
         "definition": "隐患排查覆盖率=完成排查的一体两翼站址数/应排查一体两翼总站址总数*100%。",
         "rule": "隐患排查覆盖率：100%得满分，每低于0.1%扣0.2分。",
-        "link": { "label": "巡检与隐患", "href": "#/inspection" }
+        "link": {
+          "label": "巡检与隐患",
+          "href": "#/inspection"
+        }
       },
       {
         "no": 2,
@@ -10950,7 +13454,10 @@ window.DB = {
         "cycle": "整治：按月取数，年度考核，取全年每月系统数据综合完成率。",
         "definition": "隐患处理及时率=超90天隐患闭环及时率*60%+重大隐患动态清零率*40%。（1）超90天隐患闭环及时率=（1-超90天隐患未闭环工单数/总隐患工单数）*100%。（2）重大隐患动态清零率=（1-45天内累计未完成整改的重大隐患数/45天内累计上报的重大隐患总数）*100%。注：隐患闭环是指隐患录入至结果验收环节；重大隐患应在45天内完成。",
         "rule": "隐患处理及时率：95%及以上得满分，其余线性得分。",
-        "link": { "label": "巡检与隐患", "href": "#/inspection" }
+        "link": {
+          "label": "巡检与隐患",
+          "href": "#/inspection"
+        }
       },
       {
         "no": 3,
@@ -10961,7 +13468,10 @@ window.DB = {
         "cycle": "按月取数，年度考核；取全年历次检查的综合合格率。",
         "definition": "高危作业监督合规率=高危作业报告上报合规率*40%+总部复核合格率*60%。（1）高危作业报告上报合规率=各省上报高危作业监督报告合规数÷各省应上报高危作业监督报告总数*100%。（2）总部复核合格率=总部复核高危作业合格项目数量÷总部复核高危作业项目总数量*100%。",
         "rule": "高危作业监督合规率95%及以上，其余线性得分。",
-        "link": { "label": "检查管理", "href": "#/inspection-check" },
+        "link": {
+          "label": "检查管理",
+          "href": "#/inspection-check"
+        },
         "gap": "PMS 高危作业数据未接入"
       },
       {
@@ -10973,7 +13483,10 @@ window.DB = {
         "cycle": "按月取数，年度考核；取全年历次检查的综合合格率。",
         "definition": "双打卡监督合规率=检查任务落实率*40%+总部复核合格率*60%。（1）检查任务落实率=各省检查双打卡工单数量÷各省双打卡总工单数*100%。注：运维系统双打卡检查数量不少于总打卡工单的2%；PMS系统检查数量不少于总打卡工单的3%。（2）总部复核合格率=总部复核双打卡合格工单数÷总部复核双打卡工单总数*100%。",
         "rule": "双打卡监督合规率100%得满分，其余线性得分。",
-        "link": { "label": "检查管理", "href": "#/inspection-check" },
+        "link": {
+          "label": "检查管理",
+          "href": "#/inspection-check"
+        },
         "gap": "双打卡工单数据未接入"
       },
       {
@@ -10985,7 +13498,10 @@ window.DB = {
         "cycle": "按月取数，年度考核；取全年历次检查的综合合格率。",
         "definition": "运维部抽查合格率=总部抽检交维合格项目数÷总部抽检交维项目总数*100%。",
         "rule": "95%及以上得满分，其余线性得分。",
-        "link": { "label": "交维管理", "href": "#/handover" },
+        "link": {
+          "label": "交维管理",
+          "href": "#/handover"
+        },
         "gap": "交维验收抽查数据未接入"
       },
       {
@@ -10997,7 +13513,10 @@ window.DB = {
         "cycle": "按月取数，年度考核；取全年历次检查的综合合格率。",
         "definition": "质监部检查合格率=质监部检查交维合格项目数÷质监部检查项目总数*100%。",
         "rule": "95%及以上得满分，其余线性得分。",
-        "link": { "label": "交维管理", "href": "#/handover" },
+        "link": {
+          "label": "交维管理",
+          "href": "#/handover"
+        },
         "gap": "质监检查数据未接入"
       },
       {
@@ -11031,7 +13550,10 @@ window.DB = {
         "cycle": "按月通报，年度考核。",
         "definition": "代维人员技能认证目标达成率=一体业务初级认证完成率*40%+中级认证完成率*30%+两翼业务技能认证完成率*30%。注：目标为初级认证100%、中级认证85%，两翼业务认证50%。",
         "rule": "100%得满分，其余线性得分。",
-        "link": { "label": "资源能力 · 证件", "href": "#/resources/certs" },
+        "link": {
+          "label": "资源能力 · 证件",
+          "href": "#/resources/certs"
+        },
         "gap": "技能认证字段未接入"
       },
       {
@@ -11043,15 +13565,81 @@ window.DB = {
         "cycle": "按月通报，年度考核。",
         "definition": "特种作业持证率=代维人员持特种作业证人数/代维人员应持特种作业证总人数*50%+抽查特种作业持证合格人数/抽查特种作业持证总人数*50%。",
         "rule": "100%得满分，其余线性得分。",
-        "link": { "label": "资源能力 · 证件", "href": "#/resources/certs" },
+        "link": {
+          "label": "资源能力 · 证件",
+          "href": "#/resources/certs"
+        },
         "gap": "特种作业证字段未接入"
       }
     ],
     "adjustments": [
-      { "no": 1, "title": "人员履职能力", "text": "运维条线专兼职安全管理人员获得注册安全工程师（中级）证书，加0.5分/人次，省运维部安全主管未获得当地通信管理局颁发的安全生产管理人员B证、地市运维部安全主管未活动当地通信管理局颁发的安全生产管理人员B证或C证，扣0.2分/人次。" },
-      { "no": 2, "title": "运营商拓展业务安全生产管理", "text": "对运营商拓展业务项目合同进行现场抽查，每发现1个不合格项目合同扣1.5分，最多不超过4.5分。" },
-      { "no": 3, "title": "服务支撑", "text": "完成总部或安全生产监管、主管部门安排的与安全生产相关的工作任务或工作事项，视参与程度和工作成效，加0.5-2分/次。" },
-      { "no": 4, "title": "问责追责", "text": "因双打卡、工程质量等问题被总部通报批评、约谈、督办，每次扣0.5分，同一事项被约谈2次及以上，加倍扣分。" }
+      {
+        "no": 1,
+        "title": "人员履职能力",
+        "text": "运维条线专兼职安全管理人员获得注册安全工程师（中级）证书，加0.5分/人次，省运维部安全主管未获得当地通信管理局颁发的安全生产管理人员B证、地市运维部安全主管未活动当地通信管理局颁发的安全生产管理人员B证或C证，扣0.2分/人次。"
+      },
+      {
+        "no": 2,
+        "title": "运营商拓展业务安全生产管理",
+        "text": "对运营商拓展业务项目合同进行现场抽查，每发现1个不合格项目合同扣1.5分，最多不超过4.5分。"
+      },
+      {
+        "no": 3,
+        "title": "服务支撑",
+        "text": "完成总部或安全生产监管、主管部门安排的与安全生产相关的工作任务或工作事项，视参与程度和工作成效，加0.5-2分/次。"
+      },
+      {
+        "no": 4,
+        "title": "问责追责",
+        "text": "因双打卡、工程质量等问题被总部通报批评、约谈、督办，每次扣0.5分，同一事项被约谈2次及以上，加倍扣分。"
+      }
     ]
+  },
+  "dismantleSafety": {
+    "standards": [
+      {
+        "name": "分级审批",
+        "value": "拆塔作业分级审批"
+      },
+      {
+        "name": "按月台账",
+        "value": "2026 年 12 月底"
+      },
+      {
+        "name": "视频监管",
+        "value": "拆塔拆站全量视频连线 · 和对讲留痕"
+      },
+      {
+        "name": "双打卡检查",
+        "value": "运维 ≥2% / PMS ≥3%"
+      },
+      {
+        "name": "高危作业监督合规率",
+        "value": "目标 95%"
+      },
+      {
+        "name": "双打卡合规率",
+        "value": "目标 100%"
+      }
+    ],
+    "metrics": [
+      {
+        "name": "拆塔站次",
+        "value": null
+      },
+      {
+        "name": "视频次数",
+        "value": null
+      },
+      {
+        "name": "合格率",
+        "value": null
+      },
+      {
+        "name": "问题数",
+        "value": null
+      }
+    ],
+    "note": "拆塔站次、视频次数、合格率、问题数待接入"
   }
 };

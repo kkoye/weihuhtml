@@ -160,7 +160,7 @@
         <div class="card-head">
           <div>
             <h2>单位 × 地市覆盖矩阵</h2>
-            <p class="sub">格子内数字为该单位在该市的人数，底色越深人数越多；空值为未覆盖</p>
+            <p class="sub" id="project-matrix-sub">格子内数字为该单位在该市的人数，底色越深人数越多；空值为未覆盖</p>
           </div>
           <span class="tag-muted" id="matrix-count">—</span>
         </div>
@@ -189,6 +189,7 @@
           <div class="project-unit-list" id="project-units"></div>
         </div>
       </div>
+      <div id="project-safety"></div>
     </section>
   </template>
 
@@ -209,10 +210,11 @@
       <div class="inspection-grid inspection-grid-main">
         <div class="card">
           <div class="card-head">
-            <div><h2>巡检计划与执行</h2><p class="sub">计划 · 覆盖站址 · 巡检人比对</p></div>
-            <span class="tag-muted">待接入</span>
+            <div><h2>巡检计划与执行</h2><p class="sub">2026 年 11 月巡检任务 · 12 月 7 日导出 · 签到 52,136 单（99.48%）· 回退 604 单（1.15%）</p></div>
+            <span class="tag-muted">按专业聚合</span>
           </div>
           <div id="inspection-plan-table"></div>
+          <div id="inspection-city-dist"></div>
         </div>
         <div class="card">
           <div class="card-head">
@@ -220,14 +222,15 @@
             <span class="tag-muted">待接入</span>
           </div>
           <div id="inspection-hazards"></div>
+          <div id="inspection-hazard-rules" class="hazard-rules"></div>
         </div>
       </div>
 
       <div class="inspection-grid inspection-grid-mid">
         <div class="card">
           <div class="card-head">
-            <div><h2>巡检项</h2><p class="sub">综合代维 · 铁塔代维 · 专项整治</p></div>
-            <span class="tag-muted">待接入</span>
+            <div><h2>巡检项</h2><p class="sub">包封拆除 · 全塔除锈防腐 · 铁塔降高 · 其他</p></div>
+            <span class="tag-muted">按整治项目</span>
           </div>
           <div id="inspection-items"></div>
         </div>
@@ -238,6 +241,14 @@
           </div>
           <div id="inspection-discharge"></div>
         </div>
+      </div>
+
+      <div class="card inspection-contract-card">
+        <div class="card-head">
+          <div><h2>隐患整治合同执行</h2><p class="sub">合同 · 地市 · 合同额 · 已执行 · 执行比例</p></div>
+          <span class="tag-muted">CTC-JSJS-2025</span>
+        </div>
+        <div id="inspection-contracts"></div>
       </div>
 
       <div class="inspection-grid inspection-grid-bottom">
@@ -253,6 +264,16 @@
             <span class="tag-muted">待接入</span>
           </div>
           <div id="inspection-focus"></div>
+        </div>
+      </div>
+      <div class="card inspection-progress-card">
+        <div class="card-head">
+          <div><h2>隐患整治流程与进展</h2><p class="sub">表内立项 · 评价闭环 · 45 天 / 90 天</p></div>
+          <span class="tag-muted">截至 11 月</span>
+        </div>
+        <div class="inspection-progress-grid">
+          <div id="inspection-flow"></div>
+          <div id="inspection-progress"></div>
         </div>
       </div>
     </section>
@@ -353,6 +374,14 @@
           <span class="tag-muted">来源：巡检与隐患</span>
         </div>
         <div id="check-focus"></div>
+      </div>
+      <div class="card check-focus-card">
+        <div class="card-head">
+          <div><h2>检查要点与进展</h2><p class="sub">隐患整治 · 作业现场 · 交维验收 · 工程质量</p></div>
+          <span class="tag-muted">来源：JYC待办.xlsx</span>
+        </div>
+        <div id="check-points"></div>
+        <div id="check-notes"></div>
       </div>
     </section>
   </template>
@@ -568,9 +597,10 @@
       <div class="card">
         <div class="card-head">
           <div><h2>记分台账</h2><p class="sub">单位 · 事项 · 分值 · 状态</p></div>
-          <span class="tag-muted">待接入</span>
+          <span class="tag-muted" id="score-status">待接入</span>
         </div>
         <div class="table-scroll" id="score-table"></div>
+        <div class="table-note" id="score-note"></div>
       </div>
     </section>
   </template>
@@ -679,12 +709,17 @@
         <div class="city-kpis" id="site-kpis"></div>
       </div>
       <div class="site-toolbar" id="site-city-filter"></div>
+      <div class="site-list-tools">
+        <input id="site-search" class="search-input" type="search" placeholder="选择地市后搜索站址编码或名称" disabled />
+        <span class="site-search-hint" id="site-search-hint">选地市后搜索</span>
+      </div>
       <div class="card">
         <div class="card-head">
           <div><h2>站址列表</h2><p class="sub">按地市筛选 · 点击查看站址详情</p></div>
           <span class="tag-muted" id="site-count">—</span>
         </div>
         <div class="table-scroll" id="site-table"></div>
+        <div class="site-pager" id="site-pager"></div>
       </div>
     </section>
   </template>
@@ -718,6 +753,10 @@
         <div class="card">
           <div class="card-head"><div><h2>最后一公里</h2><p class="sub">上站方式 · 电表位置 · 路由图</p></div></div>
           <div class="site-def-list" id="site-lastmile"></div>
+        </div>
+        <div class="card site-contacts-card">
+          <div class="card-head"><div><h2>联系人</h2><p class="sub">区域经理 · 维护人员 · 物业联系人</p></div></div>
+          <div class="site-def-list" id="site-contacts"></div>
         </div>
       </div>
       <div class="card">
@@ -818,6 +857,13 @@
           </div>
         </div>
       </div>
+      <div class="card handover-progress-card">
+        <div class="card-head">
+          <div><h2>2026 年交维验收进展</h2><p class="sub">一体 · 两翼 · 问题整改</p></div>
+          <span class="tag-muted">截至 11 月</span>
+        </div>
+        <div id="handover-progress"></div>
+      </div>
     </section>
   </template>
 
@@ -855,6 +901,7 @@
   </template>
 
   <script src="assets/map-js.js"></script>
+  <script src="assets/sites/index.js"></script>
   <script src="assets/data.js"></script>
   <script src="assets/app.js"></script>
 </body>

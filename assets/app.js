@@ -298,6 +298,7 @@
   }
 
   function cityName(code) {
+    if (code === "000000") return "省本部";
     return cityByCode[code] ? cityByCode[code].name : code;
   }
 
@@ -516,10 +517,12 @@
 
     // 三张小卡
     var issueTotal = DB.notices.reduce(function (sum, n) { return sum + n.issues; }, 0);
+    var siteIdx = window.SITE_INDEX || {};
     $("#home-stats").innerHTML =
       '<div class="stat-card"><span class="stat-icon">' + ICON.unit + "</span><div><b>" + DB.units.length + "</b><span>代维单位</span><em>覆盖 13 个地市</em></div></div>" +
       '<div class="stat-card"><span class="stat-icon">' + ICON.people + "</span><div><b>" + DB.staff.length + "</b><span>在册人员</span><em>含四类代维岗位</em></div></div>" +
-      '<div class="stat-card"><span class="stat-icon">' + ICON.notice + "</span><div><b>" + DB.notices.length + "</b><span>通报期次</span><em>累计问题 " + issueTotal + " 项</em></div></div>";
+      '<div class="stat-card"><span class="stat-icon">' + ICON.notice + "</span><div><b>" + DB.notices.length + "</b><span>通报期次</span><em>累计问题 " + issueTotal + " 项</em></div></div>" +
+      '<div class="stat-card"><span class="stat-icon">' + ICON.unit + "</span><div><b>" + (siteIdx.totalUnique == null ? pendingText() : Number(siteIdx.totalUnique).toLocaleString("zh-CN")) + "</b><span>站址总数</span><em>13 地市 + 省本部</em></div></div>";
   }
 
   /* ---------- 地市详情 ---------- */
@@ -538,13 +541,15 @@
     $("#city-sub").innerHTML = esc(city.region + " · 区域联系人 " + city.manager + " · 共 " + city.districts.length + " 个区县") + ' · <a href="#/sites/' + code + '">站址台账 →</a>';
 
     var st = cityStats(code);
+    var siteIdx = (window.SITE_INDEX && window.SITE_INDEX.cities && window.SITE_INDEX.cities[code]) || null;
     $("#city-kpis").innerHTML = [
       ["本市单位数", st.unitCount + " 家"],
       ["在册人数", st.staffCount + " 人"],
       ["持证率", pct(st.certRate)],
-      ["在岗率", pct(st.onJobRate)]
+      ["在岗率", pct(st.onJobRate)],
+      ["站址数", siteIdx ? Number(siteIdx.count).toLocaleString("zh-CN") : pendingText()]
     ].map(function (k) {
-      return '<div class="kpi"><b>' + esc(k[1]) + "</b><span>" + esc(k[0]) + "</span></div>";
+      return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
 
     var tabs = [{ key: "all", name: "全部", count: st.unitCount }].concat(TYPE_ORDER.map(function (t) {
@@ -764,16 +769,24 @@
     });
     var coveredSorted = DB.cities.map(function (c) { return c.code; }).filter(function (c) { return covered.indexOf(c) > -1; });
 
-    $("#project-kpis").innerHTML = [
+    $("#project-kpis").innerHTML = (key === "dismantle" ? [
+      ["参与单位数", units.length + " 家"],
+      ["覆盖地市数", coveredSorted.length + " 市"],
+      ["总人数", pendingText()],
+      ["平均持证率", pendingText()]
+    ] : [
       ["参与单位数", units.length + " 家"],
       ["覆盖地市数", coveredSorted.length + " 市"],
       ["总人数", staff.length + " 人"],
       ["平均持证率", pct(certRate(staff))]
-    ].map(function (k) {
-      return '<div class="kpi"><b>' + esc(k[1]) + "</b><span>" + esc(k[0]) + "</span></div>";
+    ]).map(function (k) {
+      return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
 
     $("#matrix-count").textContent = units.length + " 家单位 × " + coveredSorted.length + " 市";
+    $("#project-matrix-sub").textContent = key === "dismantle"
+      ? "● 为单位覆盖地市；空白为未覆盖；矩阵不下钻区县"
+      : "格子内数字为单位在该市的人数，颜色越深人数越多；空白为未覆盖";
     $("#matrix-card").style.setProperty("--accent", project.color);
 
     function staffOfProjectCity(uid, type, code) {
@@ -782,6 +795,16 @@
 
     var head = "<tr><th>单位</th>" + DB.cities.map(function (c) { return "<th>" + esc(shortCityName(c.code)) + "</th>"; }).join("") + "</tr>";
     var body = units.map(function (u) {
+      if (key === "dismantle") {
+        var coveredCities = DB.cities.filter(function (c) { return unitCoversTypeCity(u, key, c.code); });
+        var coverCells = DB.cities.map(function (c) {
+          if (!unitCoversTypeCity(u, key, c.code)) return '<td class="matrix-cell blank">·</td>';
+          return '<td class="matrix-cell" style="background:' + hexToRgba(project.color, 0.16) + '" title="' + esc(u.name + " · " + c.name + " · 已覆盖") + '">●</td>';
+        }).join("");
+        return "<tr>" +
+          '<td class="matrix-unit"><a href="#/unit/' + u.id + '">' + esc(u.name) + '</a><span>拆塔 · 覆盖 ' + coveredCities.length + " 市</span></td>" +
+          coverCells + "</tr>";
+      }
       var total = 0;
       var cells = DB.cities.map(function (c) {
         if (!unitCoversTypeCity(u, key, c.code)) return '<td class="matrix-cell blank">·</td>';
@@ -802,7 +825,19 @@
     bindMapClicks(mapEl);
 
     $("#project-unit-count").textContent = units.length + " 家";
+    var dismantleContacts = {
+      U004: { name: "黄亚君", phone: "13961508687" },
+      U021: { name: "王正祥", phone: "15061091798" }
+    };
     $("#project-units").innerHTML = units.map(function (u) {
+      if (key === "dismantle") {
+        var contact = dismantleContacts[u.id] || { name: u.owner, phone: u.phone };
+        var coverCount = (u.cities.dismantle || []).length;
+        return '<div class="project-unit-row" data-unit="' + u.id + '">' +
+          '<div><div class="pur-name">' + esc(u.name) + '</div><div class="pur-meta">项目负责人 ' + esc(contact.name) + ' · <a href="#/resources/contacts">' + esc(contact.phone) + '</a> · 覆盖 ' + coverCount + " 市</div></div>" +
+          '<div class="pur-stats">' + (u.status === "在服" ? '<span class="status-tag ok">在服</span>' : pendingText()) + "</div>" +
+          "</div>";
+      }
       var n = DB.staff.filter(function (s) { return s.unit === u.id && s.ptype === key; }).length;
       var cs = (u.cities[key] || []).length;
       return '<div class="project-unit-row" data-unit="' + u.id + '">' +
@@ -815,6 +850,23 @@
       var row = e.target.closest(".project-unit-row");
       if (row) location.hash = "#/unit/" + row.dataset.unit;
     });
+
+    if (key === "dismantle" && DB.dismantleSafety) {
+      var ds = DB.dismantleSafety;
+      $("#project-safety").innerHTML = '<div class="card project-safety-card">' +
+        '<div class="card-head"><div><h2>拆塔高危作业监管</h2><p class="sub">分级审批 · 视频连线 · 双打卡</p></div><span class="tag-muted">按月台账 · 2026 年 12 月底</span></div>' +
+        '<div class="project-safety-grid"><div class="table-scroll"><table class="data-table"><thead><tr><th>监管要求</th><th>口径 / 目标</th></tr></thead><tbody>' +
+        (ds.standards || []).map(function (x) {
+          return "<tr><td>" + esc(x.name) + "</td><td>" + esc(x.value) + "</td></tr>";
+        }).join("") +
+        '</tbody></table></div><div class="project-safety-metrics">' +
+        (ds.metrics || []).map(function (x) {
+          return '<div class="project-safety-metric"><span>' + esc(x.name) + "</span><b>" + valueOrPending(x.value) + "</b></div>";
+        }).join("") +
+        '</div></div><div class="table-note">' + esc(ds.note || "") + "</div></div>";
+    } else {
+      $("#project-safety").innerHTML = "";
+    }
   }
 
   /* ---------- 巡检与隐患 ---------- */
@@ -826,27 +878,53 @@
     var d = DB.inspection || {};
     var s = d.summary || {};
 
+    function fmtInt(v) {
+      if (v == null || v === "") return "—";
+      return Number(v).toLocaleString("en-US");
+    }
+    function rate2(v) {
+      if (v == null) return "—";
+      return (v * 100).toFixed(2) + "%";
+    }
     $("#inspection-kpis").innerHTML = [
-      ["巡检计划", valueOrPending(s.planCount)],
-      ["完成率", s.completionRate == null ? pendingText() : pct(s.completionRate)],
-      ["覆盖站址", valueOrPending(s.siteCount)],
-      ["巡检人比对", s.inspectorMatch == null ? pendingText() : pct(s.inspectorMatch)]
+      ["巡检任务", s.planCount == null ? pendingText() : fmtInt(s.planCount) + " 单"],
+      ["已完成", s.completed == null ? pendingText() : fmtInt(s.completed) + " 单"],
+      ["完成率", s.completionRate == null ? pendingText() : rate2(s.completionRate)],
+      ["覆盖站址", s.siteCount == null ? pendingText() : fmtInt(s.siteCount) + " 个"],
+      ["巡检人员", s.inspectorCount == null ? pendingText() : fmtInt(s.inspectorCount) + " 人"],
+      ["隐患排查覆盖率 · 目标 100%", pendingText()],
+      ["隐患处理及时率 · 目标 95%", pendingText()]
     ].map(function (k) {
       return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
 
+    function planRate(v) {
+      if (v == null) return '<div class="pending-bar"><span>待接入</span></div>';
+      var n = v * 100;
+      return '<div class="rate-bar"><i style="width:' + n.toFixed(2) + '%"></i><span>' + n.toFixed(2) + "%</span></div>";
+    }
     var planRows = (d.plans || []).map(function (p) {
       return "<tr>" +
         '<td class="name-cell">' + esc(p.name) + "</td>" +
-        "<td>" + valueOrPending(p.frequency) + "</td>" +
-        '<td><a href="#/sites">' + valueOrPending(p.sites) + "</a></td>" +
-        '<td><span class="inspector-pair">' + valueOrPending(p.inspectors) + '<i>/</i>' + valueOrPending(p.systemInspectors) + "</span></td>" +
-        "<td>" + rateBlock(p.completion) + "</td>" +
+        '<td class="num">' + fmtInt(p.tasks) + "</td>" +
+        '<td class="num">' + fmtInt(p.sites) + "</td>" +
+        "<td>" + planRate(p.completion) + "</td>" +
         "</tr>";
     }).join("");
+    var planTasks = 0;
+    (d.plans || []).forEach(function (p) { planTasks += p.tasks || 0; });
+    planRows += '<tr class="total-row"><td>合计</td><td class="num">' + fmtInt(planTasks) + '</td><td class="num">' +
+      fmtInt(s.siteCount) + '（去重）</td><td>' + planRate(s.completionRate) + "</td></tr>";
     $("#inspection-plan-table").innerHTML =
-      '<table class="data-table inspection-plan-table"><thead><tr><th>计划</th><th>周期</th><th>覆盖站址</th><th>巡检人比对（现场 / 系统）</th><th>完成率</th></tr></thead><tbody>' +
-      planRows + "</tbody></table>";
+      '<table class="data-table inspection-plan-table inspection-exec-table"><thead><tr><th>专业</th><th>任务数</th><th>覆盖站址</th><th>完成率</th></tr></thead><tbody>' +
+      planRows + "</tbody></table>" +
+      '<div class="table-note">' + esc(d.periodNote || "") + '；覆盖站址按专业统计，合计为去重站址数。</div>';
+    $("#inspection-city-dist").innerHTML = (d.cityDist || []).length
+      ? '<div class="city-dist-head"><span>地市任务分布</span><span class="tag-muted">2026 年 11 月</span></div>' +
+        '<div class="city-dist-grid">' + d.cityDist.map(function (x) {
+          return '<span class="city-dist-item"><i>' + esc(x[0]) + "</i><b>" + fmtInt(x[1]) + "</b></span>";
+        }).join("") + "</div>"
+      : "";
 
     var hz = d.hazards || {};
     var hazardStats = [
@@ -868,16 +946,86 @@
       '<div class="hazard-list">' + hazardRows + "</div>" +
       '<div class="hazard-open"><span class="status-tag warn">未闭环</span><b class="hazard-open-num">' + valueOrPending(hz.open) + "</b></div>";
 
-    var groupColor = { integrated: TYPE_COLOR.integrated, tower: TYPE_COLOR.tower, special: TYPE_COLOR.rectify };
+    $("#inspection-hazard-rules").innerHTML =
+      '<div class="hazard-rule"><span>超 90 天未闭环</span><b>' + pendingText() + " · 计入及时率</b></div>" +
+      '<div class="hazard-rule"><span>重大隐患 45 天未整改</span><b>' + pendingText() + " · 要求清零</b></div>" +
+      '<div class="hazard-rule-formula">隐患处理及时率 = 超 90 天闭环 × 60% + 重大隐患 45 天清零 × 40%</div>';
+
+    var groupColor = {
+      package: TYPE_COLOR.rectify,
+      rust: TYPE_COLOR.tower,
+      lower: TYPE_COLOR.dismantle,
+      other: TYPE_COLOR.integrated,
+      integrated: TYPE_COLOR.integrated,
+      tower: TYPE_COLOR.tower,
+      special: TYPE_COLOR.rectify
+    };
     $("#inspection-items").innerHTML = (d.itemGroups || []).map(function (g) {
       return '<div class="inspection-item-group">' +
         '<div class="inspection-item-head"><i style="background:' + (groupColor[g.key] || TYPE_COLOR.integrated) + '"></i><b>' + esc(g.name) + "</b>" +
-        '<span class="tag-muted">待接入</span></div>' +
+        '<span class="tag-muted">按整治项目</span></div>' +
         '<div class="item-chips">' + (g.items || []).map(function (it) {
           return '<span class="item-chip">' + esc(it) + "</span>";
         }).join("") + "</div>" +
         "</div>";
     }).join("");
+
+    var ce = d.contractExecution || {};
+    function money(v) {
+      if (v == null || v === "") return "—";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function rateCell(v, abnormal) {
+      if (v == null) return "—";
+      return (v * 100).toFixed(2) + "%" + (abnormal ? ' <span class="status-tag danger">超合同额</span>' : "");
+    }
+    function itemCells(x) {
+      x = x || {};
+      return '<td class="num">' + money(x.package) + "</td>" +
+        '<td class="num">' + money(x.rust) + "</td>" +
+        '<td class="num">' + money(x.lower) + "</td>" +
+        '<td class="num">' + money(x.other) + "</td>";
+    }
+    var ceRows = "";
+    (ce.units || []).forEach(function (u) {
+      var span = (u.cities || []).length + 1;
+      (u.cities || []).forEach(function (c, i) {
+        ceRows += "<tr>";
+        if (i === 0) {
+          ceRows += '<td class="contract-merged" rowspan="' + span + '">' + esc(u.no) + "</td>" +
+            '<td class="contract-merged" rowspan="' + span + '">' + esc(u.unit) + "</td>" +
+            '<td class="num contract-merged" rowspan="' + span + '">' + money(u.amount) + "</td>";
+        }
+        ceRows += '<td class="name-cell">' + esc(c.name) + "</td>" +
+          '<td class="num">' + money(c.executed) + "</td>" +
+          itemCells(c) +
+          '<td class="num">' + rateCell(c.rate, false) + "</td></tr>";
+      });
+      ceRows += '<tr class="contract-subtotal">' +
+        '<td class="name-cell">合计</td>' +
+        '<td class="num">' + money(u.executed) + "</td>" +
+        itemCells(u.items) +
+        '<td class="num">' + rateCell(u.rate, u.rate > 1) + "</td></tr>";
+    });
+    var cet = ce.total;
+    if (cet) {
+      ceRows += '<tr class="contract-total">' +
+        '<td class="name-cell" colspan="3">总合计</td>' +
+        '<td class="num">' + money(cet.amount) + "</td>" +
+        '<td class="num">' + money(cet.executed) + "</td>" +
+        itemCells(cet.items) +
+        '<td class="num">' + rateCell(cet.rate, false) + "</td></tr>";
+    }
+    $("#inspection-contracts").innerHTML =
+      '<div class="table-scroll contract-scroll"><table class="data-table contract-exec-table"><thead><tr>' +
+      "<th>合同编号</th><th>对方主体</th><th>地市</th><th>合同金额（元）</th><th>执行金额（元）</th>" +
+      "<th>包封拆除</th><th>全塔除锈防腐<br>（40%及以上）</th><th>铁塔降高</th>" +
+      '<th class="col-other">其他项目<br><small>（更换或增补安全门、安全绳整体更换、拉线整体更换等）</small></th>' +
+      "<th>执行比例</th>" +
+      "</tr></thead><tbody>" + ceRows + "</tbody></table></div>" +
+      '<div class="contract-note">' + (ce.notes || []).map(function (n) {
+        return "<div>" + esc(n) + "</div>";
+      }).join("") + (ce.dataNote ? '<div class="contract-note-sub">注：' + esc(ce.dataNote) + "</div>" : "") + "</div>";
 
     var dc = d.discharge || {};
     var steps = (dc.steps || []).map(function (st, i, arr) {
@@ -906,6 +1054,25 @@
     $("#inspection-focus").innerHTML =
       focusBlock("本月巡检站", focus.monthSites) +
       focusBlock("隐患发现偏少区域", focus.lowHazardRegions);
+
+    var flow = d.hazardFlow || [];
+    var progress = d.progressNotes || [];
+    $("#inspection-flow").innerHTML = flow.length
+      ? flow.map(function (stage) {
+        return '<div class="inspection-flow-stage"><div class="inspection-flow-title">' + esc(stage.stage) + '</div><div class="discharge-flow">' +
+          (stage.steps || []).map(function (name, i, arr) {
+            return '<div class="discharge-step"><span class="step-index">' + (i + 1) + '</span><div><b>' + esc(name) + "</b></div></div>" +
+              (i < arr.length - 1 ? '<span class="step-line"></span>' : "");
+          }).join("") + "</div>" +
+          (stage.note ? '<div class="inspection-flow-note">' + esc(stage.note) + "</div>" : "") +
+          "</div>";
+      }).join("")
+      : emptyState("隐患整治流程待接入");
+    $("#inspection-progress").innerHTML = progress.length
+      ? '<div class="inspection-progress-list">' + progress.map(function (x) {
+        return '<div class="inspection-progress-note">' + esc(x) + "</div>";
+      }).join("") + "</div>"
+      : emptyState("整治进展待接入");
   }
 
   /* ---------- 退服管理 ---------- */
@@ -1122,122 +1289,356 @@
       focusBlock("本月巡检站", f.monthSites) +
       focusBlock("回头看重点", f.reviewItems, "重点") +
       "</div>";
+
+    var points = d.focusItems || [];
+    $("#check-points").innerHTML = points.length
+      ? '<div class="check-point-grid">' + points.map(function (p) {
+        return '<div class="check-point-block"><h3>' + esc(p.name) + '</h3><div class="check-point-body">' +
+          (p.items || []).map(function (x) { return '<span class="item-chip">' + esc(x) + "</span>"; }).join("") +
+          "</div></div>";
+      }).join("") + "</div>"
+      : emptyState("检查要点待接入");
+
+    var notes = d.progressNotes || [];
+    $("#check-notes").innerHTML = notes.length
+      ? '<div class="check-note-list"><h3>截至 11 月进展</h3>' + notes.map(function (x) {
+        return '<div class="check-note">' + esc(x) + "</div>";
+      }).join("") + "</div>"
+      : "";
   }
 
   /* ---------- 站址台账 ---------- */
+  var SITE_INDEX = window.SITE_INDEX || { totalUnique: 0, listTotal: 0, cities: {}, province: null, allChunks: [] };
+  var siteChunkCache = {};
+  var siteDetailCache = {};
+  var siteRecordCache = {};
+  var siteChunkPromise = {};
+  var siteDetailPromise = {};
+  var siteViewState = null;
+
+  function siteCityInfo(code) {
+    if (code === "000000") return SITE_INDEX.province || { code: "000000", name: "省本部", count: 0, listTotal: 0, chunks: [] };
+    return (SITE_INDEX.cities || {})[code] || null;
+  }
+
+  function loadScriptAsset(src) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      script.onload = function () { resolve(); };
+      script.onerror = function () { reject(new Error("无法加载 " + src)); };
+      document.head.appendChild(script);
+    });
+  }
+
+  function loadSiteListChunk(key) {
+    if (siteChunkCache[key]) return Promise.resolve(siteChunkCache[key]);
+    if (siteChunkPromise[key]) return siteChunkPromise[key];
+    siteChunkPromise[key] = loadScriptAsset("assets/sites/list-" + key + ".js").then(function () {
+      var list = (window.__SITE_LIST_CHUNKS || {})[key] || [];
+      list.forEach(function (row) { siteRecordCache[row.id] = row; });
+      siteChunkCache[key] = list;
+      delete siteChunkPromise[key];
+      return list;
+    }, function (err) {
+      delete siteChunkPromise[key];
+      throw err;
+    });
+    return siteChunkPromise[key];
+  }
+
+  function loadSiteDetailChunk(key) {
+    if (siteDetailCache[key]) return Promise.resolve(siteDetailCache[key]);
+    if (siteDetailPromise[key]) return siteDetailPromise[key];
+    siteDetailPromise[key] = loadScriptAsset("assets/sites/detail-" + key + ".js").then(function () {
+      var map = (window.__SITE_DETAIL_CHUNKS || {})[key] || {};
+      siteDetailCache[key] = map;
+      delete siteDetailPromise[key];
+      return map;
+    }, function (err) {
+      delete siteDetailPromise[key];
+      throw err;
+    });
+    return siteDetailPromise[key];
+  }
+
+  function siteChunkKeyOf(id) {
+    var parts = String(id || "").split("-");
+    return parts.length >= 2 ? parts[0] + "-" + parts[1] : null;
+  }
+
+  function siteNumber(n) {
+    return n == null ? pendingText() : Number(n).toLocaleString("zh-CN");
+  }
+
+  function ensureSiteRecords(view, count) {
+    if (view.records.length >= count || view.nextChunk >= view.keys.length) return Promise.resolve();
+    if (view.loadingPromise) return view.loadingPromise.then(function () { return ensureSiteRecords(view, count); });
+    var key = view.keys[view.nextChunk++];
+    view.loadingPromise = loadSiteListChunk(key).then(function (list) {
+      view.loadingPromise = null;
+      if (view !== siteViewState) return;
+      view.records = view.records.concat(list);
+      return ensureSiteRecords(view, count);
+    }, function () {
+      view.loadingPromise = null;
+      if (view === siteViewState) $("#site-search-hint").textContent = "站址数据加载失败，请重试";
+    });
+    return view.loadingPromise;
+  }
+
+  function ensureAllSiteChunks(view) {
+    if (view.nextChunk >= view.keys.length) return Promise.resolve();
+    return ensureSiteRecords(view, view.records.length + 3000).then(function () {
+      return ensureAllSiteChunks(view);
+    });
+  }
+
+  function siteRowHtml(s) {
+    var unit = unitById[s.unit];
+    var project = projectByKey[s.project];
+    var location = [s.city ? cityName(s.city) : "", s.district || ""].filter(Boolean).join(" / ");
+    var unitCell = unit ? '<a href="#/unit/' + unit.id + '">' + esc(unit.shortName) + "</a>" : valueOrPending(s.unit);
+    var projectCell = project ? '<a href="#/project/' + project.key + '">' + esc(project.name) + "</a>" : valueOrPending(s.project);
+    return "<tr>" +
+      "<td>" + valueOrPending(s.code) + "</td>" +
+      '<td class="name-cell">' + valueOrPending(s.name) + "</td>" +
+      "<td>" + valueOrPending(location) + "</td>" +
+      "<td>" + unitCell + "</td>" +
+      "<td>" + projectCell + "</td>" +
+      '<td><a href="' + siteHref(s.id) + '">查看</a></td>' +
+      "</tr>";
+  }
+
+  function paintSiteView(view) {
+    if (view !== siteViewState) return;
+    var total = view.query ? (view.filtered || []).length : view.totalList;
+    var pages = Math.max(1, Math.ceil(total / view.pageSize));
+    if (view.page > pages) view.page = pages;
+    var offset = (view.page - 1) * view.pageSize;
+    var list = view.query ? (view.filtered || []).slice(offset, offset + view.pageSize) : view.records.slice(offset, offset + view.pageSize);
+    var rows = list.length
+      ? list.map(siteRowHtml).join("")
+      : '<tr class="is-placeholder"><td>' + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + '</td><td><a href="#/site/pending">查看</a></td></tr>';
+    $("#site-table").innerHTML =
+      '<table class="data-table site-table"><thead><tr><th>站址编码</th><th>站址名称</th><th>地市 / 区县</th><th>代维单位</th><th>所属项目</th><th>详情</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    $("#site-count").textContent = total.toLocaleString("zh-CN") + " 条" +
+      (view.totalUnique !== total ? " · " + siteNumber(view.totalUnique) + " 个站址" : "");
+    $("#site-pager").innerHTML = total > view.pageSize
+      ? '<button type="button" class="site-page-btn" data-step="-1"' + (view.page <= 1 ? " disabled" : "") + ">上一页</button>" +
+        '<span class="site-page-info">第 ' + view.page + " / " + pages + ' 页</span>' +
+        '<button type="button" class="site-page-btn" data-step="1"' + (view.page >= pages ? " disabled" : "") + ">下一页</button>"
+      : "";
+    $("#site-pager").onclick = function (e) {
+      var btn = e.target.closest(".site-page-btn");
+      if (!btn || btn.disabled) return;
+      var next = view.page + Number(btn.dataset.step);
+      if (next < 1 || next > pages) return;
+      view.page = next;
+      ensureSiteRecords(view, next * view.pageSize).then(function () { paintSiteView(view); });
+    };
+  }
+
   function renderSites(code) {
-    var city = code ? cityByCode[code] : null;
-    if (code && !city) { location.replace("#/sites"); return; }
+    var isProv = code === "000000";
+    var city = code && !isProv ? cityByCode[code] : null;
+    if (code && !city && !isProv) { location.replace("#/sites"); return; }
+    var meta = code ? siteCityInfo(code) : null;
     setNav();
     document.title = "站址台账 · 江苏代维管理看板";
     mount("tpl-sites");
 
-    var all = (DB.sites && DB.sites.items) || [];
-    var items = city ? all.filter(function (s) { return s.city === code; }) : all;
+    var view = {
+      code: code || null,
+      city: isProv ? { code: "000000", name: "省本部" } : city,
+      page: 1,
+      pageSize: 50,
+      query: "",
+      records: [],
+      filtered: null,
+      keys: code ? ((meta && meta.chunks) || []) : (SITE_INDEX.allChunks || []),
+      nextChunk: 0,
+      loadingPromise: null,
+      totalUnique: code ? (meta ? meta.count : 0) : SITE_INDEX.totalUnique,
+      totalList: code ? (meta ? meta.listTotal : 0) : SITE_INDEX.listTotal
+    };
+    siteViewState = view;
+
     $("#site-kpis").innerHTML = [
-      ["站址总数", items.length ? String(items.length) : pendingText()],
-      ["覆盖地市", city ? city.name : pendingText()],
-      ["物业关系", pendingText()],
-      ["最后一公里", pendingText()]
+      ["站址总数", siteNumber(view.totalUnique)],
+      ["列表记录", siteNumber(view.totalList)],
+      ["覆盖范围", code ? (isProv ? "省本部" : city.name) : "13 市 + 省本部"],
+      ["物业关系", pendingText()]
     ].map(function (k) {
       return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
 
-    $("#site-city-filter").innerHTML = [{ code: "", name: "全部" }].concat(DB.cities).map(function (c) {
+    var chips = [{ code: "", name: "全部" }].concat(DB.cities).concat([{ code: "000000", name: "省本部" }]);
+    $("#site-city-filter").innerHTML = chips.map(function (c) {
       return '<button type="button" class="site-filter-chip' + ((c.code || "") === (code || "") ? " active" : "") + '" data-city="' + c.code + '">' + esc(c.name) + "</button>";
     }).join("");
-    $("#site-city-filter").addEventListener("click", function (e) {
+    $("#site-city-filter").onclick = function (e) {
       var btn = e.target.closest(".site-filter-chip");
       if (!btn) return;
       location.hash = btn.dataset.city ? "#/sites/" + btn.dataset.city : "#/sites";
-    });
+    };
 
-    var rows;
-    if (items.length) {
-      rows = items.map(function (s) {
-        var unit = unitById[s.unit];
-        var project = projectByKey[s.project];
-        var location = [s.city ? cityName(s.city) : "", s.district || ""].filter(Boolean).join(" / ");
-        var coord = s.lat != null && s.lng != null ? s.lat + ", " + s.lng : null;
-        var unitCell = unit ? '<a href="#/unit/' + unit.id + '">' + esc(unit.shortName) + "</a>" : valueOrPending(s.unit);
-        var projectCell = project ? '<a href="#/project/' + project.key + '">' + esc(project.name) + "</a>" : valueOrPending(s.project);
-        return "<tr>" +
-          "<td>" + valueOrPending(s.code) + "</td>" +
-          '<td class="name-cell">' + valueOrPending(s.name) + "</td>" +
-          "<td>" + valueOrPending(location) + "</td>" +
-          "<td>" + valueOrPending(coord) + "</td>" +
-          "<td>" + unitCell + "</td>" +
-          "<td>" + projectCell + "</td>" +
-          '<td><a href="' + siteHref(s.id) + '">查看</a></td>' +
-          "</tr>";
-      }).join("");
+    var search = $("#site-search");
+    var hint = $("#site-search-hint");
+    if (!code) {
+      search.disabled = true;
+      search.placeholder = "请先选择地市后搜索";
+      hint.textContent = "全部按地市顺序排列；选地市后可搜索";
     } else {
-      rows = '<tr class="is-placeholder"><td>' + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + '</td><td><a href="' + siteHref("pending") + '">查看</a></td></tr>';
+      search.disabled = false;
+      search.placeholder = "搜索当前地市站址编码、名称、单位、项目";
+      hint.textContent = "当前地市可搜索";
     }
-    $("#site-count").textContent = items.length ? items.length + " 个" : "待接入";
-    $("#site-table").innerHTML =
-      '<table class="data-table site-table"><thead><tr><th>站址编码</th><th>站址名称</th><th>地市 / 区县</th><th>经纬度</th><th>代维单位</th><th>所属项目</th><th>详情</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    var timer = null;
+    search.value = "";
+    search.oninput = function () {
+      if (!view.code) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        var q = search.value.trim();
+        if (!q) {
+          view.query = "";
+          view.filtered = null;
+          view.page = 1;
+          paintSiteView(view);
+          hint.textContent = "当前地市可搜索";
+          return;
+        }
+        hint.textContent = "搜索中…";
+        ensureAllSiteChunks(view).then(function () {
+          if (view !== siteViewState) return;
+          var needle = q.toLowerCase();
+          view.query = needle;
+          view.filtered = view.records.filter(function (s) {
+            return [s.code, s.name, s.district, s.unit, s.project].some(function (v) {
+              return String(v || "").toLowerCase().indexOf(needle) > -1;
+            });
+          });
+          view.page = 1;
+          paintSiteView(view);
+          hint.textContent = "找到 " + view.filtered.length.toLocaleString("zh-CN") + " 条";
+        }, function () {
+          if (view === siteViewState) hint.textContent = "站址数据加载失败，请重试";
+        });
+      }, 200);
+    };
+
+    ensureSiteRecords(view, view.pageSize).then(function () { paintSiteView(view); });
   }
 
-  function renderSite(id) {
-    setNav();
-    var all = (DB.sites && DB.sites.items) || [];
-    var site = all.filter(function (s) { return s.id === id; })[0] || null;
-    document.title = (site && site.name ? site.name : "站址详情") + " · 江苏代维管理看板";
-    mount("tpl-site");
+  function siteMissing() {
+    $("#site-name").textContent = "站址未找到";
+    $("#site-sub").textContent = "该站址记录不存在或数据尚未加载";
+    $("#site-status").textContent = "未找到";
+    $("#site-status").className = "status-tag danger";
+    $("#site-base").innerHTML = emptyState("站址数据待接入");
+    $("#site-property").innerHTML = emptyState("物业信息待接入");
+    $("#site-facilities").innerHTML = emptyState("配套信息待接入");
+    $("#site-lastmile").innerHTML = emptyState("最后一公里信息待接入");
+    $("#site-contacts").innerHTML = emptyState("联系人信息待接入");
+    $("#site-links").innerHTML = emptyState("关联业务待接入");
+  }
 
-    var unit = site && site.unit ? unitById[site.unit] : null;
-    var project = site && site.project ? projectByKey[site.project] : null;
-    var location = site ? [site.city ? cityName(site.city) : "", site.district || ""].filter(Boolean).join(" / ") : "";
-    $("#site-crumb").textContent = site && site.name ? site.name : "站址详情";
-    $("#site-name").textContent = site && site.name ? site.name : "站址详情待接入";
-    var siteSub = site ? [site.code, location].filter(Boolean).join(" · ") : "";
-    $("#site-sub").textContent = siteSub || "站址台账待接入";
-    $("#site-status").textContent = site ? "已接入" : "待接入";
-    $("#site-status").className = "status-tag " + (site ? "ok" : "warn");
+  function compactContact(value, suffix) {
+    var text = value == null ? "" : String(value).trim();
+    if (!text) return value;
+    var parts = text.split(/[,，、;；/／]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    return parts.length > 1 ? parts[0] + " 等 " + parts.length + (suffix || "人") : text;
+  }
+
+  function paintSiteDetail(site, detail) {
+    detail = detail || {};
+    var unit = unitById[site.unit];
+    var project = projectByKey[site.project];
+    var property = detail.property || {};
+    var facilities = detail.facilities || {};
+    var lastMile = detail.lastMile || {};
+    var contacts = detail.contacts || {};
+
+    $("#site-name").textContent = site.name || "站址详情";
+    $("#site-sub").textContent = [cityName(site.city), site.district, site.code].filter(Boolean).join(" · ");
+    $("#site-status").textContent = "已接入";
+    $("#site-status").className = "status-tag ok";
 
     function defRow(label, html) {
       return '<div class="site-def-row"><span>' + esc(label) + "</span><b>" + html + "</b></div>";
     }
-    function coord(v1, v2) {
-      return v1 != null && v2 != null ? v1 + ", " + v2 : null;
-    }
 
     $("#site-base").innerHTML =
-      defRow("站址编码", valueOrPending(site && site.code)) +
-      defRow("站址名称", valueOrPending(site && site.name)) +
-      defRow("地市", valueOrPending(site && site.city ? cityName(site.city) : null)) +
-      defRow("区县", valueOrPending(site && site.district)) +
-      defRow("经纬度", valueOrPending(site ? coord(site.lat, site.lng) : null)) +
-      defRow("代维单位", unit ? '<a href="#/unit/' + unit.id + '">' + esc(unit.shortName) + "</a>" : valueOrPending(site && site.unit)) +
-      defRow("所属项目", project ? '<a href="#/project/' + project.key + '">' + esc(project.name) + "</a>" : valueOrPending(site && site.project));
+      defRow("站址编码", valueOrPending(site.code)) +
+      defRow("站址名称", valueOrPending(site.name)) +
+      defRow("地市", valueOrPending(site.city ? cityName(site.city) : null)) +
+      defRow("区县", valueOrPending(site.district)) +
+      defRow("站址地址", valueOrPending(detail.address)) +
+      defRow("代维单位", unit ? '<a href="#/unit/' + unit.id + '">' + esc(unit.shortName) + "</a>" : valueOrPending(site.unit)) +
+      defRow("所属项目", project ? '<a href="#/project/' + project.key + '">' + esc(project.name) + "</a>" : valueOrPending(site.project));
 
-    var p = (site && site.property) || {};
     $("#site-property").innerHTML =
-      defRow("上站口径", valueOrPending(p.accessBasis)) +
-      defRow("上站名义", valueOrPending(p.accessName)) +
-      defRow("夜间上站", valueOrPending(p.nightAccess)) +
-      defRow("钥匙管理", valueOrPending(p.keyManagement));
+      defRow("上站口径", valueOrPending(property.accessBasis)) +
+      defRow("上站名义", valueOrPending(property.accessName)) +
+      defRow("夜间上站", valueOrPending(property.nightAccess)) +
+      defRow("钥匙管理", valueOrPending(property.keyManagement));
 
-    var f = (site && site.facilities) || {};
     $("#site-facilities").innerHTML =
-      defRow("电力", valueOrPending(f.power)) +
-      defRow("蓄电池", valueOrPending(f.battery)) +
-      defRow("空调", valueOrPending(f.ac)) +
-      defRow("开关电源", valueOrPending(f.switchPower)) +
-      defRow("机房", valueOrPending(f.room)) +
-      defRow("铁塔", valueOrPending(f.tower));
+      defRow("电力", valueOrPending(facilities.power)) +
+      defRow("蓄电池", valueOrPending(facilities.battery)) +
+      defRow("空调", valueOrPending(facilities.ac)) +
+      defRow("开关电源", valueOrPending(facilities.switchPower)) +
+      defRow("机房", valueOrPending(facilities.room)) +
+      defRow("铁塔", valueOrPending(facilities.tower));
 
-    var m = (site && site.lastMile) || {};
     $("#site-lastmile").innerHTML =
-      defRow("上站方式", valueOrPending(m.accessMethod)) +
-      defRow("电表位置", valueOrPending(m.meterLocation)) +
-      defRow("电缆路由图", m.cableRoute ? '<a href="' + esc(m.cableRoute) + '">查看路由图</a>' : pendingText());
+      defRow("上站方式", valueOrPending(lastMile.accessMethod)) +
+      defRow("电表位置", valueOrPending(lastMile.meterLocation)) +
+      defRow("电缆路由图", valueOrPending(lastMile.cableRoute));
+
+    $("#site-contacts").innerHTML =
+      defRow("区域经理", valueOrPending(compactContact(contacts.managerName, "人"))) +
+      defRow("区域经理电话", valueOrPending(compactContact(contacts.managerPhone, "个"))) +
+      defRow("机房维护人员", valueOrPending(compactContact(contacts.roomName, "人"))) +
+      defRow("机房维护电话", valueOrPending(compactContact(contacts.roomPhone, "个"))) +
+      defRow("铁塔维护人员", valueOrPending(compactContact(contacts.towerName, "人"))) +
+      defRow("铁塔维护电话", valueOrPending(compactContact(contacts.towerPhone, "个"))) +
+      defRow("物业联系人", valueOrPending(compactContact(contacts.propertyName, "人"))) +
+      defRow("物业联系电话", valueOrPending(compactContact(contacts.propertyPhone, "个")));
 
     $("#site-links").innerHTML =
-      '<a class="site-link" href="#/inspection">巡检与隐患</a>' +
-      '<a class="site-link" href="#/outage">退服管理</a>' +
-      '<a class="site-link" href="#/handover">交维管理</a>';
+      '<a href="#/inspection"><b>巡检与隐患</b><span>查看巡检规则与隐患台账</span></a>' +
+      '<a href="#/outage"><b>退服管理</b><span>查看退服与发电保障</span></a>' +
+      '<a href="#/handover"><b>交维管理</b><span>查看交维验收与问题闭环</span></a>';
+  }
+
+  function renderSite(id) {
+    setNav();
+    document.title = "站址详情 · 江苏代维管理看板";
+    mount("tpl-site");
+    $("#site-name").textContent = "站址详情加载中";
+    $("#site-sub").textContent = "正在加载站址数据…";
+    $("#site-status").textContent = "加载中";
+    $("#site-status").className = "status-tag warn";
+
+    var cached = siteRecordCache[id];
+    var chunkKey = siteChunkKeyOf(id);
+    var recordPromise = cached
+      ? Promise.resolve(cached)
+      : (chunkKey ? loadSiteListChunk(chunkKey).then(function () { return siteRecordCache[id]; }) : Promise.reject(new Error("无效站址")));
+
+    recordPromise.then(function (site) {
+      if (!site) { siteMissing(); return; }
+      siteRecordCache[id] = site;
+      var detailKey = chunkKey || siteChunkKeyOf(site.id);
+      return loadSiteDetailChunk(detailKey).then(function (map) {
+        paintSiteDetail(site, map[site.code] || null);
+      });
+    }).catch(function () {
+      siteMissing();
+    });
   }
 
   /* ---------- 专项 ---------- */
@@ -1386,6 +1787,13 @@
         return '<div class="handover-row"><div><strong>' + valueOrPending(x.unit) + "</strong><span>" + valueOrPending(x.problem) + "</span></div>" + statusTag(x.status) + "</div>";
       }).join("") + "</div>"
       : emptyState("被动验收反馈待接入");
+
+    var progressNotes = d.progressNotes || [];
+    $("#handover-progress").innerHTML = progressNotes.length
+      ? '<div class="handover-progress-list">' + progressNotes.map(function (x) {
+        return '<div class="handover-progress-note">' + esc(x) + "</div>";
+      }).join("") + "</div>"
+      : emptyState("交维进展待接入");
   }
 
   /* ---------- 资源能力 ---------- */
@@ -1538,10 +1946,56 @@
         "</tr>";
     }).join("");
 
+    var certReq = (DB.resources && DB.resources.certRequirements) || [];
+    var certProgress = (DB.resources && DB.resources.certProgress) || [];
+    var regions = (DB.resources && DB.resources.regionAssignments) || [];
+
+    function regionCell(unit, pm, phone) {
+      if (!unit) return pendingText();
+      return '<span class="region-unit">' + esc(unit) + "</span><small>" + valueOrPending(pm) + (phone ? " · " + esc(phone) : "") + "</small>";
+    }
+    function regionSub(x) {
+      if (!x.subcontract) return pendingText();
+      var tag = x.subcontract === "是" ? '<span class="status-tag warn">是</span>' : '<span class="status-tag ok">否</span>';
+      return tag + (x.subPm ? "<small>" + esc(x.subPm) + (x.subPhone ? " · " + esc(x.subPhone) : "") + "</small>" : "");
+    }
+    var regionRows = regions.map(function (x) {
+      var towerExtra = x.towerSubcontract
+        ? "<small>分包：" + esc(x.towerSubcontract) + (x.towerSubPm ? " · " + esc(x.towerSubPm) : "") + "</small>"
+        : "";
+      return "<tr>" +
+        '<td class="name-cell">' + esc(x.city) + " / " + esc(x.district) + "</td>" +
+        "<td>" + regionCell(x.integrated, x.integratedPm, x.integratedPhone) + "</td>" +
+        "<td>" + regionSub(x) + "</td>" +
+        "<td>" + regionCell(x.tower, x.towerPm, x.towerPhone) + towerExtra + "</td>" +
+        "</tr>";
+    }).join("");
+
+    var certCard = '<div class="card"><div class="card-head"><div><h2>持证要求</h2><p class="sub">技能认证 · 特种作业 · 安全管理人员</p></div><span class="tag-muted">来源：评价细则 / 工作进展</span></div>' +
+      (certReq.length
+        ? '<div class="cert-req-grid">' + certReq.map(function (x) {
+          return '<div class="cert-req"><span>' + esc(x.name) + "</span><b>" + esc(x.target) + "</b></div>";
+        }).join("") + "</div>"
+        : emptyState("持证要求待接入")) +
+      (certProgress.length
+        ? '<div class="cert-progress"><h3>截至 11 月进展</h3>' + certProgress.map(function (x) {
+          return '<div class="cert-progress-item"><span>' + esc(x.name) + "</span><b>" + esc(x.value) + "</b></div>";
+        }).join("") + "</div>"
+        : "") +
+      "</div>";
+
+    var regionCard = '<div class="card"><div class="card-head"><div><h2>区县代维与分包配置</h2><p class="sub">综合代维 · 项目经理 · 是否分包 · 铁塔代维</p></div><span class="tag-muted">' + regions.length + " 个区县 · 分区域</span></div>" +
+      (regions.length
+        ? '<div class="table-scroll"><table class="data-table region-table"><thead><tr><th>地市 / 区县</th><th>综合代维 / 项目经理</th><th>综合分包</th><th>铁塔代维 / 项目经理</th></tr></thead><tbody>' + regionRows + "</tbody></table></div>"
+        : emptyState("区县配置待接入")) +
+      "</div>";
+
     $("#resource-panel").innerHTML = '<div class="resource-stack">' +
       '<div class="card"><div class="card-head"><div><h2>铁塔侧管理</h2><p class="sub">省公司 · 地市管理员 · 区域建维经理</p></div><span class="tag-muted">待接入</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>角色</th><th>范围</th><th>负责人</th></tr></thead><tbody>' + towerRows + "</tbody></table></div></div>" +
       '<div class="card"><div class="card-head"><div><h2>代维侧组织</h2><p class="sub">省办 · 地市项目经理 · 维护队伍</p></div><span class="tag-muted">待接入</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>角色</th><th>范围</th><th>人数</th><th>是否分包</th></tr></thead><tbody>' + partnerRows + "</tbody></table></div></div>" +
       '<div class="card"><div class="card-head"><div><h2>代维单位一览</h2><p class="sub">单位 · 覆盖地市 · 负责人 · 人员 · 在岗率</p></div><span class="tag-muted">' + DB.units.length + " 家</span></div><div class=\"table-scroll\"><table class=\"data-table resource-table\"><thead><tr><th>单位</th><th>类型</th><th>覆盖地市</th><th>负责人</th><th>人员</th><th>在岗率</th></tr></thead><tbody>" + orgRows + "</tbody></table></div></div>" +
+      certCard +
+      regionCard +
       "</div>";
   }
 
@@ -1576,17 +2030,22 @@
     var s = d.summary || {};
     $("#score-kpis").innerHTML = [
       ["记分单位", valueOrPending(s.units)],
-      ["累计扣分", valueOrPending(s.deducted)],
+      ["累计记分", s.deducted == null ? pendingText() : esc(s.deducted) + " 分"],
+      ["累计扣罚", s.amount == null ? pendingText() : "¥" + Number(s.amount).toLocaleString("zh-CN")],
       ["预警单位", valueOrPending(s.warnings)]
     ].map(function (k) {
       return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
+    $("#score-status").textContent = s.period || "待接入";
 
     var records = d.records || [];
     var rows = records.length ? records.map(function (r) {
       return "<tr><td>" + valueOrPending(r.unit) + "</td><td>" + valueOrPending(r.item) + "</td><td>" + valueOrPending(r.score) + "</td><td>" + valueOrPending(r.date) + "</td><td>" + statusTag(r.status) + "</td></tr>";
     }).join("") : '<tr class="is-placeholder"><td>' + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td><td>" + pendingText() + "</td></tr>";
     $("#score-table").innerHTML = '<table class="data-table"><thead><tr><th>单位</th><th>记分事项</th><th>分值</th><th>时间</th><th>状态</th></tr></thead><tbody>' + rows + "</tbody></table>";
+    $("#score-note").innerHTML = s.period
+      ? '<span class="tag-muted">来源：JYC待办.xlsx · 工作进展（11月）</span> 累计记分与扣罚为截至 2026 年 11 月的真实进展，明细台账待接入。'
+      : "";
   }
 
   /* ---------- 证件与车辆预警 ---------- */
@@ -1731,10 +2190,33 @@
         return "<tr>" +
           '<td class="name-cell">' + esc(c.name) + "</td>" +
           "<td>" + valueOrPending(rec.month) + "</td>" +
+          "<td>" + valueOrPending(rec.ai) + "</td>" +
           "<td>" + valueOrPending(rec.focus) + "</td>" +
           "<td>" + statusTag(rec.status) + "</td>" +
           "</tr>";
       }).join("");
+
+      var safety = m.safety || {};
+      var activities = safety.activities || [];
+      var activityRows = activities.map(function (x) {
+        return "<tr><td>" + valueOrPending(x.date) + "</td><td>" + valueOrPending(x.title) + "</td><td>" + valueOrPending(x.focus) + "</td><td>" + statusTag(x.status) + "</td></tr>";
+      }).join("");
+      var safetyHtml = safety.count == null && !activities.length ? "" :
+        '<div class="card meeting-safety-card"><div class="card-head"><div><h2>安全生产例会</h2><p class="sub">省公司 · 地市 · 代维单位</p></div><span class="tag-muted">' + esc(safety.period || "待接入") + "</span></div>" +
+        '<div class="meeting-safety-stats">' +
+        '<div class="meeting-safety-stat"><b>' + valueOrPending(safety.count) + "</b><span>月度安全例会</span></div>" +
+        '<div class="meeting-safety-stat"><b>' + valueOrPending(safety.attendees) + "</b><span>参会约人次</span></div>" +
+        '<div class="meeting-safety-stat"><b>' + activities.length + "</b><span>已列专项活动</span></div>" +
+        "</div>" +
+        (safety.format ? '<div class="meeting-safety-format">' + esc(safety.format) + "</div>" : "") +
+        '<div class="meeting-safety-grid">' +
+        '<div><h3>月度例会主要内容</h3><div class="meeting-safety-chips">' + (safety.contents || []).map(function (x) {
+          return '<span class="item-chip">' + esc(x) + "</span>";
+        }).join("") + "</div></div>" +
+        '<div><h3>安全活动</h3>' + (activityRows
+          ? '<div class="table-scroll"><table class="data-table"><thead><tr><th>时间</th><th>活动</th><th>重点</th><th>状态</th></tr></thead><tbody>' + activityRows + "</tbody></table></div>"
+          : pendingText()) + "</div>" +
+        "</div></div>";
 
       function exchangeLabel(i) {
         return exchangeUnits[i] ? esc(exchangeUnits[i]) : "交流单位 " + (i + 1) + " · 待接入";
@@ -1753,11 +2235,12 @@
       }
 
       $("#knowledge-panel").innerHTML = '<div class="meeting-grid">' +
-        '<div class="card"><div class="card-head"><div><h2>地市月度重点工作调度</h2><p class="sub">13 地市 · 月度</p></div><span class="tag-muted">待接入</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>地市</th><th>月份</th><th>重点工作</th><th>状态</th></tr></thead><tbody>' + monthlyRows + "</tbody></table></div></div>" +
+        '<div class="card"><div class="card-head"><div><h2>地市月度重点工作调度</h2><p class="sub">13 地市 · 月度</p></div><span class="tag-muted">' + (monthly.length ? "11月" : "待接入") + '</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>地市</th><th>月份</th><th>AI调度会</th><th>重点工作</th><th>状态</th></tr></thead><tbody>' + monthlyRows + "</tbody></table></div></div>" +
         '<div class="card"><div class="card-head"><div><h2>代维例会</h2><p class="sub">先通报 · 再选 2 家交流</p></div><span class="tag-muted">每月</span></div><div class="meeting-flow"><span class="meeting-step">通报</span><span class="meeting-arrow">→</span><span class="meeting-step">' + exchangeLabel(0) + '</span><span class="meeting-step">' + exchangeLabel(1) + "</span></div>" +
-        '<div class="meeting-record"><h3>会议记录</h3><table class="data-table"><thead><tr><th>会议</th><th>时间</th><th>重点</th><th>状态</th></tr></thead><tbody>' + recordRows() + "</tbody></table></div></div>" +
+        '<div class="meeting-record"><h3>会议 / 活动记录</h3><table class="data-table"><thead><tr><th>会议 / 活动</th><th>时间</th><th>重点</th><th>状态</th></tr></thead><tbody>' + recordRows() + "</tbody></table></div></div>" +
         "</div>" +
-        '<div class="card meeting-todo-card"><div class="card-head"><div><h2>会议待办</h2><p class="sub">事项 · 责任人 · 期限</p></div><span class="tag-muted">待接入</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>事项</th><th>责任人</th><th>期限</th><th>状态</th></tr></thead><tbody>' + todoRows() + "</tbody></table></div></div>";
+        safetyHtml +
+        '<div class="card meeting-todo-card"><div class="card-head"><div><h2>会议待办</h2><p class="sub">事项 · 责任人 · 期限</p></div><span class="tag-muted">' + ((partner.todos || []).length ? (partner.todos || []).length + " 项" : "待接入") + '</span></div><div class="table-scroll"><table class="data-table"><thead><tr><th>事项</th><th>责任人</th><th>期限</th><th>状态</th></tr></thead><tbody>' + todoRows() + "</tbody></table></div></div>";
       return;
     }
 
@@ -1779,12 +2262,16 @@
       var q = (document.getElementById("knowledge-search").value || "").trim().toLowerCase();
       var list = docs.filter(function (doc) {
         var catOk = activeCat === "all" || doc.category === activeCat;
-        var text = (doc.title || "") + " " + (catName[doc.category] || "");
+        var text = (doc.title || "") + " " + (catName[doc.category] || "") + " " + (doc.source || "");
         return catOk && (!q || text.toLowerCase().indexOf(q) > -1);
       });
       $("#knowledge-docs").innerHTML = list.length
         ? '<div class="knowledge-list">' + list.map(function (doc) {
-          return '<div class="knowledge-doc"><b>' + esc(doc.title) + "</b><span>" + esc(catName[doc.category] || doc.category) + "</span></div>";
+          var meta = (catName[doc.category] || doc.category) + (doc.source ? " · " + doc.source : "");
+          var action = doc.href
+            ? '<a href="' + esc(doc.href) + '" target="_blank" rel="noopener">打开原文</a>'
+            : '<span class="tag-muted">原文待接入</span>';
+          return '<div class="knowledge-doc"><div class="knowledge-doc-main"><b>' + esc(doc.title) + "</b><span>" + esc(meta) + "</span></div>" + action + "</div>";
         }).join("") + "</div>"
         : emptyState("知识库文档待接入");
     }
