@@ -11062,8 +11062,8 @@ window.DB = {
       "longGenerations": null,
       "responseMinutes": null,
       "people": null,
-      "vehicles": null,
-      "generators": null
+      "vehicles": 863,
+      "generators": 1865
     },
     "records": []
   },
@@ -11231,8 +11231,8 @@ window.DB = {
     "items": []
   },
   "resources": {
-    "source": "27年.xmind / JYC待办.xlsx · 代维、分地市、分区域、工作进展（11月）",
-    "note": "单位与区县配置来自分区域表；持证目标来自评价细则与工作进展；装备、组织人数待接入",
+    "source": "27年.xmind / JYC待办.xlsx · 代维、分地市、分区域、工作进展（11月） / OA信息文件 · 油机配置管理-导出.xls、代维车辆配置管理-导出.xls",
+    "note": "单位与区县配置来自分区域表；持证目标来自评价细则与工作进展；油机与车辆来自 OA 导出，备品备件、仓库与组织人数待接入",
     "org": {
       "towerSide": [
         {
@@ -11276,18 +11276,18 @@ window.DB = {
       {
         "key": "generator",
         "name": "油机",
-        "count": null,
+        "count": 1866,
         "unit": "台",
-        "basis": null,
+        "basis": "OA 导出 · 在用 1,865 台 / 报废 1 台",
         "distance": null,
         "arrival": null
       },
       {
         "key": "vehicle",
         "name": "车辆",
-        "count": null,
+        "count": 863,
         "unit": "辆",
-        "basis": null,
+        "basis": "OA 导出 · 全部在用 · 自购 241 / 租赁 622",
         "distance": null,
         "arrival": null
       },
@@ -13135,8 +13135,8 @@ window.DB = {
     "records": []
   },
   "alerts": {
-    "source": "27年.xmind",
-    "note": "证件与车辆预警待接入；证件台账复用 resources / staff",
+    "source": "27年.xmind / OA信息文件 · 代维车辆配置管理-导出.xls",
+    "note": "证件预警待接入；车辆保险按 2026-11-30 起 90 天内到期统计，按地市汇总；年检与违章字段未包含在 OA 导出中",
     "credentials": {
       "expiring": null,
       "expired": null,
@@ -13144,9 +13144,23 @@ window.DB = {
     },
     "vehicles": {
       "inspection": null,
-      "insurance": null,
+      "insurance": 166,
       "violations": null,
-      "records": []
+      "records": [
+        { "object": "无锡市", "type": "保险临期 20 辆", "due": "最早 2026-12-10", "status": "临期" },
+        { "object": "盐城市", "type": "保险临期 20 辆", "due": "最早 2026-12-10", "status": "临期" },
+        { "object": "南通市", "type": "保险临期 9 辆", "due": "最早 2026-12-13", "status": "临期" },
+        { "object": "南京市", "type": "保险临期 20 辆", "due": "最早 2026-12-14", "status": "临期" },
+        { "object": "苏州市", "type": "保险临期 31 辆", "due": "最早 2026-12-16", "status": "临期" },
+        { "object": "常州市", "type": "保险临期 14 辆", "due": "最早 2026-12-20", "status": "临期" },
+        { "object": "宿迁市", "type": "保险临期 8 辆", "due": "最早 2026-12-21", "status": "临期" },
+        { "object": "淮安市", "type": "保险临期 3 辆", "due": "最早 2026-12-24", "status": "临期" },
+        { "object": "徐州市", "type": "保险临期 8 辆", "due": "最早 2026-12-28", "status": "临期" },
+        { "object": "扬州市", "type": "保险临期 9 辆", "due": "最早 2027-01-05", "status": "临期" },
+        { "object": "泰州市", "type": "保险临期 10 辆", "due": "最早 2027-01-07", "status": "临期" },
+        { "object": "镇江市", "type": "保险临期 6 辆", "due": "最早 2027-01-14", "status": "临期" },
+        { "object": "连云港市", "type": "保险临期 8 辆", "due": "最早 2027-01-17", "status": "临期" }
+      ]
     }
   },
   "costs": {

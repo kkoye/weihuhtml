@@ -4,10 +4,925 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1440" />
   <title>江苏代维管理看板</title>
-  <meta http-equiv="refresh" content="1; url=%E7%9C%8B%E6%9D%BF.html" />
+  <link rel="stylesheet" href="assets/app.css" />
 </head>
 <body>
-  <p><a href="看板.html">进入江苏代维管理看板</a></p>
-  <script>location.replace("看板.html" + location.hash);</script>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-text">
+          <strong>江苏代维管理看板</strong>
+          <small>JIANGSU MAINTENANCE DASHBOARD</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/" data-group="overview">总览</a>
+        <a href="#/project/integrated" data-group="business">代维业务</a>
+        <a href="#/resources" data-group="resources">资源能力</a>
+        <a href="#/contracts" data-group="contracts">合同进度</a>
+        <a href="#/notices" data-group="alerts">通报预警</a>
+        <a href="#/knowledge" data-group="knowledge">知识库·例会</a>
+      </nav>
+      <div class="header-meta">
+        <span>数据截止 <b id="meta-date">—</b></span>
+        <span class="pending-tag" title="待确认项：区域划分口径、份额计算口径、数据更新时间">待确认项</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="view" id="view"></main>
+
+  <footer class="app-footer">
+    <span>江苏代维管理看板 · <span id="meta-version">v0.1</span></span>
+    <span class="motto">战战兢兢、如履薄冰</span>
+    <span>离线静态原型 · 数据截止 <span id="meta-date-foot">—</span> · 示例数据仅用于界面演示</span>
+    <span>待确认：区域划分口径（苏南 / 苏中 / 苏北）· 份额计算口径 · 数据更新时间</span>
+  </footer>
+
+  <!-- ================= 首页模板 ================= -->
+  <template id="tpl-home">
+    <section class="page page-home">
+      <div class="page-title-row">
+        <div>
+          <h1>全省总览</h1>
+          <p>江苏 13 地市 · 四类代维单位分布与人员规模</p>
+        </div>
+        <div class="title-note">区域划分：苏南 / 苏中 / 苏北（待确认）</div>
+      </div>
+
+      <div class="season-strip" id="home-season"></div>
+
+      <div class="home-grid">
+        <div class="card map-card">
+          <div class="card-head">
+            <div>
+              <h2>全省代维单位分布</h2>
+              <p class="sub">按单位数分三档深浅 · 悬停查看 · 点击地市进入详情</p>
+            </div>
+            <button class="btn-ghost" type="button" data-action="map-overview">江苏全省</button>
+          </div>
+          <div class="map-wrap" id="home-map"></div>
+          <div class="map-legend" id="map-legend"></div>
+        </div>
+
+        <div class="card rank-card">
+          <div class="card-head">
+            <div>
+              <h2>地市代维规模排行</h2>
+              <p class="sub">单位数 / 在册人数 · 与地图双向联动</p>
+            </div>
+            <span class="tag-muted">13 地市</span>
+          </div>
+          <div class="rank-head">
+            <span>地市</span><span>单位</span><span>人数</span><span>规模</span>
+          </div>
+          <div class="rank-list" id="rank-list"></div>
+        </div>
+      </div>
+
+      <div class="home-bottom">
+        <div class="card type-card">
+          <div class="card-head">
+            <div>
+              <h2>四类代维分布</h2>
+              <p class="sub">单位数 / 在册人员横条对比</p>
+            </div>
+            <span class="tag-muted">按人员排序</span>
+          </div>
+          <div id="type-strip"></div>
+        </div>
+        <div class="home-stats" id="home-stats"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 地市详情模板 ================= -->
+  <template id="tpl-city">
+    <section class="page page-city">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span id="city-crumb">地市</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1 id="city-name">地市</h1>
+          <p id="city-sub">—</p>
+        </div>
+        <div class="city-kpis" id="city-kpis"></div>
+      </div>
+
+      <div class="season-strip" id="city-season"></div>
+
+      <div class="tab-bar" id="city-tabs"></div>
+
+      <div class="city-grid">
+        <div class="card unit-list-card">
+          <div class="card-head">
+            <div>
+              <h2>代维单位</h2>
+              <p class="sub" id="city-unit-sub">—</p>
+            </div>
+            <span class="tag-muted" id="city-unit-count">—</span>
+          </div>
+          <div class="unit-list" id="city-unit-list"></div>
+        </div>
+
+        <div class="card roster-card">
+          <div class="card-head">
+            <div>
+              <h2 id="roster-title">人员名册</h2>
+              <p class="sub" id="roster-sub">选择左侧单位查看人员</p>
+            </div>
+            <span class="tag-muted" id="roster-count">—</span>
+          </div>
+          <div class="roster-body" id="city-roster"></div>
+        </div>
+      </div>
+
+      <div class="summary-grid" id="city-summary"></div>
+    </section>
+  </template>
+
+  <!-- ================= 项目视角模板 ================= -->
+  <template id="tpl-project">
+    <section class="page page-project">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span id="project-crumb">项目视角</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1 id="project-name">项目视角</h1>
+          <p id="project-sub">—</p>
+        </div>
+        <div class="city-kpis" id="project-kpis"></div>
+      </div>
+
+      <div class="card matrix-card" id="matrix-card">
+        <div class="card-head">
+          <div>
+            <h2>单位 × 地市覆盖矩阵</h2>
+            <p class="sub" id="project-matrix-sub">格子内数字为该单位在该市的人数，底色越深人数越多；空值为未覆盖</p>
+          </div>
+          <span class="tag-muted" id="matrix-count">—</span>
+        </div>
+        <div class="matrix-wrap" id="project-matrix"></div>
+      </div>
+
+      <div class="project-bottom">
+        <div class="card mini-map-card">
+          <div class="card-head">
+            <div>
+              <h2>覆盖地市</h2>
+              <p class="sub">仅高亮本项目覆盖区域 · 点击可进入地市</p>
+            </div>
+          </div>
+          <div class="mini-map" id="project-map"></div>
+        </div>
+
+        <div class="card project-units-card">
+          <div class="card-head">
+            <div>
+              <h2>参与单位</h2>
+              <p class="sub">点击进入单位详情</p>
+            </div>
+            <span class="tag-muted" id="project-unit-count">—</span>
+          </div>
+          <div class="project-unit-list" id="project-units"></div>
+        </div>
+      </div>
+      <div id="project-safety"></div>
+    </section>
+  </template>
+
+  <!-- ================= 巡检与隐患模板 ================= -->
+  <template id="tpl-inspection">
+    <section class="page page-inspection">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>巡检与隐患</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>巡检与隐患</h1>
+          <p>计划执行、巡检项、重点站址放电与隐患闭环 · <a href="#/sites">站址台账 →</a></p>
+        </div>
+        <div class="city-kpis" id="inspection-kpis"></div>
+      </div>
+
+      <div class="inspection-grid inspection-grid-main">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>巡检计划与执行</h2><p class="sub">2026 年 11 月巡检任务 · 12 月 7 日导出 · 签到 52,136 单（99.48%）· 回退 604 单（1.15%）</p></div>
+            <span class="tag-muted">按专业聚合</span>
+          </div>
+          <div id="inspection-plan-table"></div>
+          <div id="inspection-city-dist"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>隐患与闭环</h2><p class="sub">发现 / 已闭环 / 未闭环</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div id="inspection-hazards"></div>
+          <div id="inspection-hazard-rules" class="hazard-rules"></div>
+        </div>
+      </div>
+
+      <div class="inspection-grid inspection-grid-mid">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>巡检项</h2><p class="sub">包封拆除 · 全塔除锈防腐 · 铁塔降高 · 其他</p></div>
+            <span class="tag-muted">按整治项目</span>
+          </div>
+          <div id="inspection-items"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>重点站址现场放电</h2><p class="sub">一年 2 次 · 不足 2 小时转维改</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div id="inspection-discharge"></div>
+        </div>
+      </div>
+
+      <div class="card inspection-contract-card">
+        <div class="card-head">
+          <div><h2>隐患整治合同执行</h2><p class="sub">合同 · 地市 · 合同额 · 已执行 · 执行比例</p></div>
+          <span class="tag-muted">CTC-JSJS-2025</span>
+        </div>
+        <div id="inspection-contracts"></div>
+      </div>
+
+      <div class="inspection-grid inspection-grid-bottom">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>特殊站址规则</h2><p class="sub">一年一次巡检</p></div>
+          </div>
+          <div id="inspection-special-sites"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>检查关注</h2><p class="sub">本月巡检站 · 隐患发现偏少区域</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div id="inspection-focus"></div>
+        </div>
+      </div>
+      <div class="card inspection-progress-card">
+        <div class="card-head">
+          <div><h2>隐患整治流程与进展</h2><p class="sub">表内立项 · 评价闭环 · 45 天 / 90 天</p></div>
+          <span class="tag-muted">截至 11 月</span>
+        </div>
+        <div class="inspection-progress-grid">
+          <div id="inspection-flow"></div>
+          <div id="inspection-progress"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 退服管理模板 ================= -->
+  <template id="tpl-outage">
+    <section class="page page-outage">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>退服管理</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>退服管理</h1>
+          <p>总量 · 原因链路 · 目标 · 应急 · <a href="#/sites">站址台账 →</a></p>
+        </div>
+        <div class="city-kpis" id="outage-kpis"></div>
+      </div>
+
+      <div class="outage-grid outage-grid-top">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>退服总量</h2><p class="sub">按地市 · 按单位</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div id="outage-totals"></div>
+        </div>
+        <div class="outage-side">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>目标口径</h2><p class="sub">设备不退服</p></div>
+            </div>
+            <div id="outage-goal"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>应急关联</h2><p class="sub">发电 · 上站时长 · 人车油机</p></div>
+              <span class="tag-muted">待接入</span>
+            </div>
+            <div id="outage-emergency"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card outage-cause-card">
+        <div class="card-head">
+          <div><h2>原因链路</h2><p class="sub">配套 · 物业 · 应急</p></div>
+          <span class="tag-muted">待接入</span>
+        </div>
+        <div id="outage-causes"></div>
+      </div>
+
+      <div class="card outage-link-card">
+        <div class="card-head">
+          <div><h2>退服 × 隐患</h2><p class="sub">关联隐患 · 退服记录 · 闭环状态</p></div>
+          <span class="tag-muted">来源：巡检与隐患</span>
+        </div>
+        <div id="outage-hazard-link"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 检查管理模板 ================= -->
+  <template id="tpl-check">
+    <section class="page page-check">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>检查管理</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>检查管理</h1>
+          <p>检查记录 · 问题整改 · 关注清单</p>
+        </div>
+        <div class="city-kpis" id="check-kpis"></div>
+      </div>
+
+      <div class="check-grid">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>检查记录</h2><p class="sub">四不两直 · 飞行检查 · 互查</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div class="check-toolbar" id="check-type-filter"></div>
+          <div id="check-table"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>问题整改</h2><p class="sub">未整改 · 整改中 · 已闭环</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div id="check-rectify"></div>
+        </div>
+      </div>
+
+      <div class="card check-focus-card">
+        <div class="card-head">
+          <div><h2>关注清单</h2><p class="sub">隐患偏少区域 · 本月巡检站 · 回头看重点</p></div>
+          <span class="tag-muted">来源：巡检与隐患</span>
+        </div>
+        <div id="check-focus"></div>
+      </div>
+      <div class="card check-focus-card">
+        <div class="card-head">
+          <div><h2>检查要点与进展</h2><p class="sub">隐患整治 · 作业现场 · 交维验收 · 工程质量</p></div>
+          <span class="tag-muted">来源：JYC待办.xlsx</span>
+        </div>
+        <div id="check-points"></div>
+        <div id="check-notes"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 单位详情模板 ================= -->
+  <template id="tpl-unit">
+    <section class="page page-unit">
+      <nav class="breadcrumb no-print">
+        <a href="#/">首页</a><span>/</span><a id="unit-city-link" href="#/">地市</a><span>/</span><span id="unit-crumb">单位</span>
+      </nav>
+
+      <div class="unit-hero card">
+        <div class="unit-hero-main">
+          <div class="unit-badges" id="unit-badges"></div>
+          <h1 id="unit-name">单位名称</h1>
+          <p class="unit-hero-sub" id="unit-sub">—</p>
+        </div>
+        <div class="unit-hero-side" id="unit-hero-side"></div>
+      </div>
+
+      <div class="unit-top-grid">
+        <div class="card archive-card">
+          <div class="card-head">
+            <div><h2>档案信息</h2><p class="sub">基础档案与履约信息</p></div>
+          </div>
+          <div class="archive-grid" id="unit-archive"></div>
+        </div>
+        <div class="card coverage-card">
+          <div class="card-head">
+            <div><h2>覆盖地市</h2><p class="sub">地图高亮 + 地市标签</p></div>
+          </div>
+          <div class="coverage-body">
+            <div class="mini-map" id="unit-map"></div>
+            <div class="city-tags" id="unit-city-tags"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="unit-bottom-grid">
+        <div class="card contract-card">
+          <div class="card-head">
+            <div><h2>合同信息</h2><p class="sub">合同编号与履约期</p></div>
+          </div>
+          <div class="contract-list" id="unit-contract"></div>
+        </div>
+        <div class="card notice-card">
+          <div class="card-head">
+            <div><h2>通报记录</h2><p class="sub">按期次倒序</p></div>
+            <span class="tag-muted" id="unit-notice-count">—</span>
+          </div>
+          <div class="notice-list" id="unit-notices"></div>
+        </div>
+      </div>
+
+      <div class="card unit-fleet-card">
+        <div class="card-head">
+          <div>
+            <h2>油机与车辆</h2>
+            <p class="sub">按本单位组织机构归集 · 保险到期预警以数据截止日计算</p>
+          </div>
+          <span class="tag-muted">逐台 / 逐辆明细</span>
+        </div>
+        <div class="unit-fleet-summary" id="unit-fleet-summary"></div>
+        <div class="unit-fleet-section">
+          <div class="unit-fleet-heading"><h3>油机明细</h3><span class="tag-muted" id="unit-generator-count">—</span></div>
+          <div class="table-scroll unit-fleet-table" id="unit-generators"></div>
+        </div>
+        <div class="unit-fleet-section">
+          <div class="unit-fleet-heading"><h3>车辆明细</h3><span class="tag-muted" id="unit-vehicle-count">—</span></div>
+          <div class="table-scroll unit-fleet-table" id="unit-vehicles"></div>
+        </div>
+      </div>
+
+      <div class="card staff-card">
+        <div class="card-head">
+          <div>
+            <h2>人员名册</h2>
+            <p class="sub">可按姓名 / 岗位 / 证书搜索，点击表头排序</p>
+          </div>
+          <div class="table-tools no-print">
+            <input id="staff-search" class="search-input" type="search" placeholder="搜索姓名、岗位、证书…" autocomplete="off" />
+            <button class="btn-ghost" type="button" data-action="print">打印名册</button>
+          </div>
+        </div>
+        <div class="unit-staff-table-wrap" id="unit-staff-table"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 合同与标段模板 ================= -->
+  <template id="tpl-contracts">
+    <section class="page page-contracts">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>合同与标段</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>合同档案与标段划分</h1>
+          <p>合同、标段、承担单位与人员对应关系 · 数据来自 data.js 同一份合同 / 标段表</p>
+        </div>
+        <div class="city-kpis" id="contract-kpis"></div>
+      </div>
+
+      <div class="card contract-table-card">
+        <div class="card-head">
+          <div>
+            <h2>合同档案</h2>
+            <p class="sub">合同号、签约单位、起止、金额、标段编号 · 点击行查看对应标段</p>
+          </div>
+          <span class="tag-muted" id="contract-count">—</span>
+        </div>
+        <div class="table-scroll" id="contract-table"></div>
+      </div>
+
+      <div class="contracts-grid">
+        <div class="card section-list-card">
+          <div class="card-head">
+            <div>
+              <h2>标段划分</h2>
+              <p class="sub">每个标段覆盖的地市 / 区县与承担单位</p>
+            </div>
+            <span class="tag-muted" id="section-count">—</span>
+          </div>
+          <div class="section-list" id="section-list"></div>
+        </div>
+        <div class="card section-detail-card">
+          <div id="section-detail"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 份额模板 ================= -->
+  <template id="tpl-shares">
+    <section class="page page-shares">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>份额</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>代维份额分布</h1>
+          <p>按地市查看各单位份额，并汇总到全省 · 百分比与合同金额两种口径</p>
+        </div>
+        <div class="city-kpis" id="share-kpis"></div>
+      </div>
+
+      <div class="share-toolbar">
+        <div class="metric-toggle" id="share-toggle">
+          <button type="button" class="metric-btn active" data-metric="percent">百分比</button>
+          <button type="button" class="metric-btn" data-metric="value">金额（万元）</button>
+        </div>
+        <span class="share-tip">百分比 = 该单位在本市份额金额 ÷ 本市份额总额；全省汇总同时显示两种口径</span>
+      </div>
+
+      <div class="shares-grid">
+        <div class="card share-city-card">
+          <div class="card-head">
+            <div><h2>地市份额总览</h2><p class="sub">点击地市查看各单位明细</p></div>
+            <span class="tag-muted">13 地市</span>
+          </div>
+          <div class="share-city-list" id="share-city-list"></div>
+        </div>
+        <div class="card share-detail-card">
+          <div id="share-detail"></div>
+        </div>
+      </div>
+
+      <div class="card province-share-card">
+        <div class="card-head">
+          <div><h2>全省单位汇总</h2><p class="sub">按单位汇总份额金额与全省占比</p></div>
+          <span class="tag-muted" id="share-unit-count">—</span>
+        </div>
+        <div id="share-province-table"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 通报模板 ================= -->
+  <template id="tpl-notices">
+    <section class="page page-notices">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>通报</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>通报记录</h1>
+          <p>按期次、地市、单位筛选 · 问题数、描述、整改状态与整改率 · 可跳转到地市 / 单位</p>
+        </div>
+        <div class="city-kpis" id="notice-kpis"></div>
+      </div>
+
+      <div class="card notice-module-card">
+        <div class="card-head notice-head">
+          <div><h2>通报查询</h2><p class="sub" id="notice-filter-sub">全部记录</p></div>
+          <div class="notice-filters no-print" id="notice-filters"></div>
+        </div>
+        <div class="table-scroll" id="notice-table"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 工单质检模板 ================= -->
+  <template id="tpl-quality">
+    <section class="page page-quality">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>通报预警</span><span>/</span><span>工单质检</span>
+      </nav>
+      <div class="page-title-row">
+        <div><h1>工单质检</h1><p>安全双打卡 · 巡检 · 隐患工单及时率</p></div>
+      </div>
+      <div class="quality-grid" id="quality-metrics"></div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>质检明细</h2><p class="sub">工单 · 合格 · 及时率</p></div>
+          <span class="tag-muted">待接入</span>
+        </div>
+        <div class="table-scroll" id="quality-table"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 12分记分模板 ================= -->
+  <template id="tpl-score12">
+    <section class="page page-score12">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>通报预警</span><span>/</span><span>12分记分</span>
+      </nav>
+      <div class="page-title-row">
+        <div><h1>12分记分</h1><p>记分单位 · 扣分 · 预警</p></div>
+        <div class="city-kpis" id="score-kpis"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>记分台账</h2><p class="sub">单位 · 事项 · 分值 · 状态</p></div>
+          <span class="tag-muted" id="score-status">待接入</span>
+        </div>
+        <div class="table-scroll" id="score-table"></div>
+        <div class="table-note" id="score-note"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 证件与车辆预警模板 ================= -->
+  <template id="tpl-alerts">
+    <section class="page page-alerts">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>通报预警</span><span>/</span><span>证件与车辆</span>
+      </nav>
+      <div class="page-title-row">
+        <div><h1>证件与车辆预警</h1><p>到期 · 年检 · 保险 · 违章</p></div>
+        <div class="city-kpis" id="alert-kpis"></div>
+      </div>
+      <div class="alert-grid">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>证件预警</h2><p class="sub">临期 · 过期</p></div>
+            <a class="tag-muted" href="#/resources/certs">证件台账 →</a>
+          </div>
+          <div id="credential-alerts"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>车辆预警</h2><p class="sub">保险临期按地市汇总 · 截至 2026-11-30</p></div>
+            <a class="tag-muted" href="#/resources/equipment">装备资源 →</a>
+          </div>
+          <div id="vehicle-alerts"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 总部考核模板 ================= -->
+  <template id="tpl-hq">
+    <section class="page page-hq">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>通报预警</span><span>/</span><span>总部考核</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>总部考核</h1>
+          <p>中国铁塔运维条线2026安全生产“效能提升年”评价细则</p>
+        </div>
+      </div>
+      <div class="hq-total" id="hq-total"></div>
+      <div class="hq-grid" id="hq-indicators"></div>
+      <div class="card hq-adjust-card">
+        <div class="card-head">
+          <div><h2>加扣分台账</h2><p class="sub">四条规则 · ±5 分</p></div>
+          <span class="tag-muted">待接入</span>
+        </div>
+        <div class="table-scroll" id="hq-adjustments"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 费用与报账模板 ================= -->
+  <template id="tpl-costs">
+    <section class="page page-costs">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>合同进度</span><span>/</span><span>费用与报账</span>
+      </nav>
+      <div class="page-title-row">
+        <div><h1>费用与报账</h1><p>份额使用 · 合同续签 · 维改 · 费用分类 · 报账 · 月度打分</p></div>
+        <div class="city-kpis" id="cost-kpis"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>份额使用与合同续签</h2><p class="sub">合同额 · 已用 · 使用率 · 到期 · 续签</p></div>
+          <span class="tag-muted" id="cost-contract-count">—</span>
+        </div>
+        <div class="table-scroll" id="cost-contracts"></div>
+      </div>
+      <div class="cost-grid">
+        <div class="card">
+          <div class="card-head"><div><h2>费用分类</h2><p class="sub">维护维保 · 维改 · 铁塔隐患整治 · 机房机柜</p></div></div>
+          <div id="cost-categories"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>维改进度</h2><p class="sub">到货时间 · 工程质量检查</p></div></div>
+          <div class="table-scroll" id="cost-modifications"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>报账进度与月度打分</h2><p class="sub">报账 · 月度得分</p></div>
+          <span class="tag-muted">待接入</span>
+        </div>
+        <div class="table-scroll" id="cost-reimbursements"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 站址台账模板 ================= -->
+  <template id="tpl-sites">
+    <section class="page page-sites">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>站址台账</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>站址台账</h1>
+          <p>站址编码 · 物业关系 · 配套信息 · 最后一公里</p>
+        </div>
+        <div class="city-kpis" id="site-kpis"></div>
+      </div>
+      <div class="site-toolbar" id="site-city-filter"></div>
+      <div class="site-list-tools">
+        <input id="site-search" class="search-input" type="search" placeholder="选择地市后搜索站址编码或名称" disabled />
+        <span class="site-search-hint" id="site-search-hint">选地市后搜索</span>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>站址列表</h2><p class="sub">按地市筛选 · 点击查看站址详情</p></div>
+          <span class="tag-muted" id="site-count">—</span>
+        </div>
+        <div class="table-scroll" id="site-table"></div>
+        <div class="site-pager" id="site-pager"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 站址详情模板 ================= -->
+  <template id="tpl-site">
+    <section class="page page-site">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><a href="#/sites">站址台账</a><span>/</span><span id="site-crumb">站址详情</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1 id="site-name">站址详情</h1>
+          <p id="site-sub">—</p>
+        </div>
+        <span class="status-tag warn" id="site-status">待接入</span>
+      </div>
+      <div class="site-detail-grid">
+        <div class="card">
+          <div class="card-head"><div><h2>基础台账</h2><p class="sub">编码 · 位置 · 代维单位 · 项目</p></div></div>
+          <div class="site-def-list" id="site-base"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>物业关系</h2><p class="sub">上站 · 夜间 · 钥匙</p></div></div>
+          <div class="site-def-list" id="site-property"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>配套信息</h2><p class="sub">电力 · 蓄电池 · 空调 · 开关电源</p></div></div>
+          <div class="site-def-list" id="site-facilities"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>最后一公里</h2><p class="sub">上站方式 · 电表位置 · 路由图</p></div></div>
+          <div class="site-def-list" id="site-lastmile"></div>
+        </div>
+        <div class="card site-contacts-card">
+          <div class="card-head"><div><h2>联系人</h2><p class="sub">区域经理 · 维护人员 · 物业联系人</p></div></div>
+          <div class="site-def-list" id="site-contacts"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div><h2>关联业务</h2><p class="sub">巡检 · 退服 · 交维</p></div></div>
+        <div class="site-links" id="site-links"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 专项模板 ================= -->
+  <template id="tpl-special">
+    <section class="page page-special">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><a href="#/inspection">代维业务</a><span>/</span><span>专项</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>专项工作</h1>
+          <p>防雷检测 · 铁塔检测 · 空调清洗 · 维改 · 共维业务</p>
+        </div>
+        <div class="city-kpis" id="special-kpis"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div><h2>专项计划与合同费用</h2><p class="sub">计划 · 进度 · 完成率 · 责任单位 · 合同费用</p></div>
+          <span class="tag-muted" id="special-count">—</span>
+        </div>
+        <div class="table-scroll" id="special-table"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 应急模板 ================= -->
+  <template id="tpl-emergency">
+    <section class="page page-emergency">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><a href="#/inspection">代维业务</a><span>/</span><span>应急</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>应急调度</h1>
+          <p>发电次数 · 上站时效 · 人车油机 · 防汛与双盲演练</p>
+        </div>
+      </div>
+      <div class="city-kpis emergency-kpis" id="emergency-kpis"></div>
+      <div class="emergency-grid">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>应急资源</h2><p class="sub">复用退服管理的应急关联</p></div>
+            <span class="tag-muted">待接入</span>
+          </div>
+          <div class="emergency-resources" id="emergency-resources"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h2>防汛与双盲演练</h2><p class="sub">演练记录与问题整改</p></div>
+          </div>
+          <div class="table-scroll" id="emergency-drills"></div>
+        </div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 交维模板 ================= -->
+  <template id="tpl-handover">
+    <section class="page page-handover">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><a href="#/inspection">代维业务</a><span>/</span><span>交维</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>交维管理</h1>
+          <p>交维表 · 现场问题限期整改 · 例外记录 · 被动验收反馈 · <a href="#/sites">站址台账 →</a></p>
+        </div>
+        <div class="city-kpis" id="handover-kpis"></div>
+      </div>
+      <div class="handover-grid">
+        <div class="card">
+          <div class="card-head">
+            <div><h2>交维表</h2><p class="sub">现场问题 · 整改期限 · 状态</p></div>
+            <span class="status-tag danger">不能带病入网</span>
+          </div>
+          <div class="table-scroll" id="handover-table"></div>
+        </div>
+        <div class="handover-side">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>绿色 / 邮件交维例外</h2><p class="sub">例外口径与审批</p></div>
+              <span class="tag-muted" id="handover-exception-count">—</span>
+            </div>
+            <div id="handover-exceptions"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>代维被动验收反馈</h2><p class="sub">问题与闭环</p></div>
+            </div>
+            <div id="handover-feedback"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card handover-progress-card">
+        <div class="card-head">
+          <div><h2>2026 年交维验收进展</h2><p class="sub">一体 · 两翼 · 问题整改</p></div>
+          <span class="tag-muted">截至 11 月</span>
+        </div>
+        <div id="handover-progress"></div>
+      </div>
+    </section>
+  </template>
+
+  <!-- ================= 资源能力模板 ================= -->
+  <template id="tpl-resources">
+    <section class="page page-resources">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>资源能力</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>资源能力</h1>
+          <p>组织队伍 · 装备资源 · 证件 · 通讯录</p>
+        </div>
+        <div class="city-kpis" id="resource-kpis"></div>
+      </div>
+      <div id="resource-panel"></div>
+    </section>
+  </template>
+
+  <!-- ================= 知识库与例会模板 ================= -->
+  <template id="tpl-knowledge">
+    <section class="page page-knowledge">
+      <nav class="breadcrumb">
+        <a href="#/">首页</a><span>/</span><span>知识库 · 例会</span>
+      </nav>
+      <div class="page-title-row">
+        <div>
+          <h1>知识库与例会</h1>
+          <p>安全 · 制度 · 指导手册 · 案例 · 例会记录</p>
+        </div>
+      </div>
+      <div id="knowledge-panel"></div>
+    </section>
+  </template>
+
+  <script src="assets/map-js.js"></script>
+  <script src="assets/sites/index.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/oa-data.js"></script>
+  <script src="assets/app.js"></script>
 </body>
 </html>

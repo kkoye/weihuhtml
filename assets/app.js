@@ -855,15 +855,11 @@
       var ds = DB.dismantleSafety;
       $("#project-safety").innerHTML = '<div class="card project-safety-card">' +
         '<div class="card-head"><div><h2>拆塔高危作业监管</h2><p class="sub">分级审批 · 视频连线 · 双打卡</p></div><span class="tag-muted">按月台账 · 2026 年 12 月底</span></div>' +
-        '<div class="project-safety-grid"><div class="table-scroll"><table class="data-table"><thead><tr><th>监管要求</th><th>口径 / 目标</th></tr></thead><tbody>' +
+        '<div class="table-scroll"><table class="data-table"><thead><tr><th>监管要求</th><th>口径 / 目标</th></tr></thead><tbody>' +
         (ds.standards || []).map(function (x) {
           return "<tr><td>" + esc(x.name) + "</td><td>" + esc(x.value) + "</td></tr>";
         }).join("") +
-        '</tbody></table></div><div class="project-safety-metrics">' +
-        (ds.metrics || []).map(function (x) {
-          return '<div class="project-safety-metric"><span>' + esc(x.name) + "</span><b>" + valueOrPending(x.value) + "</b></div>";
-        }).join("") +
-        '</div></div><div class="table-note">' + esc(ds.note || "") + "</div></div>";
+        '</tbody></table></div></div>';
     } else {
       $("#project-safety").innerHTML = "";
     }
@@ -1803,6 +1799,9 @@
     mount("tpl-resources");
 
     var staff = DB.staff || [];
+    var equipmentTotal = ((DB.resources && DB.resources.equipment) || []).reduce(function (sum, x) {
+      return sum + ((x.key === "generator" || x.key === "vehicle") && x.count != null ? x.count : 0);
+    }, 0);
     var certIssues = staff.filter(function (s) {
       var st = certState(s);
       return st === "expired" || st === "soon";
@@ -1811,7 +1810,7 @@
       ["代维单位", String(DB.units.length)],
       ["在册人员", String(staff.length)],
       ["证件临期 / 过期", String(certIssues)],
-      ["装备资源", pendingText()]
+      ["油机 / 车辆", equipmentTotal ? equipmentTotal.toLocaleString("zh-CN") + " 台/辆" : pendingText()]
     ].map(function (k) {
       return '<div class="kpi"><b>' + k[1] + "</b><span>" + esc(k[0]) + "</span></div>";
     }).join("");
@@ -1826,13 +1825,33 @@
 
     if (tab === "equipment") {
       var equipment = (DB.resources && DB.resources.equipment) || [];
-      $("#resource-panel").innerHTML = '<div class="resource-grid">' + equipment.map(function (x) {
+      var equipmentCards = equipment.map(function (x) {
         var value = x.count == null ? pendingText() : esc(x.count) + (x.unit ? " " + x.unit : "");
         return '<div class="resource-card"><b>' + esc(x.name) + "</b><span>" + value + "</span>" +
           (x.basis ? "<small>" + esc(x.basis) + "</small>" : "") +
           (x.key === "warehouse" ? "<small>距离 " + valueOrPending(x.distance) + " · 到达 " + valueOrPending(x.arrival) + "</small>" : "") +
           "</div>";
-      }).join("") + "</div>";
+      }).join("");
+      var unitEquipment = DB.units.map(function (u) {
+        var data = (window.UNIT_OA && window.UNIT_OA[u.id]) || { generators: [], vehicles: [] };
+        return { unit: u, generators: data.generators.length, vehicles: data.vehicles.length };
+      });
+      var unitEquipmentRows = unitEquipment.map(function (item, index) {
+        return "<tr>" +
+          '<td class="num-cell">' + (index + 1) + "</td>" +
+          '<td class="name-cell"><a href="#/unit/' + item.unit.id + '">' + esc(item.unit.name) + "</a></td>" +
+          '<td class="num-cell">' + item.generators.toLocaleString("zh-CN") + "</td>" +
+          '<td class="num-cell">' + item.vehicles.toLocaleString("zh-CN") + "</td>" +
+          "</tr>";
+      }).join("");
+      var generatorTotal = unitEquipment.reduce(function (sum, item) { return sum + item.generators; }, 0);
+      var vehicleTotal = unitEquipment.reduce(function (sum, item) { return sum + item.vehicles; }, 0);
+      $("#resource-panel").innerHTML = '<div class="resource-stack">' +
+        '<div class="resource-grid">' + equipmentCards + "</div>" +
+        '<div class="card equipment-unit-card"><div class="card-head"><div><h2>各单位油机与车辆数量</h2><p class="sub">按单位排列 · 点击公司名称查看逐台、逐辆明细</p></div><span class="tag-muted">' + DB.units.length + ' 家</span></div>' +
+        '<div class="table-scroll equipment-unit-scroll"><table class="data-table equipment-unit-table"><thead><tr><th class="num-cell">序号</th><th>代维公司</th><th class="num-cell">油机（台）</th><th class="num-cell">车辆（辆）</th></tr></thead><tbody>' +
+        unitEquipmentRows + '</tbody><tfoot><tr class="total-row"><td colspan="2">全省合计</td><td class="num-cell">' + generatorTotal.toLocaleString("zh-CN") + '</td><td class="num-cell">' + vehicleTotal.toLocaleString("zh-CN") + "</td></tr></tfoot></table></div></div>" +
+        "</div>";
       return;
     }
 
@@ -2069,7 +2088,7 @@
     function alertList(records, emptyText) {
       if (!records || !records.length) return emptyState(emptyText);
       return '<div class="alert-list">' + records.map(function (x) {
-        return '<div class="alert-row"><div><strong>' + valueOrPending(x.object || x.plate) + "</strong><span>" + valueOrPending(x.type) + (x.due ? " · " + esc(x.due) : "") + "</span></div>" + statusTag(x.status) + "</div>";
+        return '<div class="alert-row"><div><strong>' + valueOrPending(x.object || x.plate) + "</strong><span>" + valueOrPending(x.type) + (x.due ? " · " + esc(x.due) : "") + "</span></div>" + statusTag(x.status, x.status === "临期" ? "warn" : null) + "</div>";
       }).join("") + "</div>";
     }
     $("#credential-alerts").innerHTML = alertList(c.records, "证件预警待接入");
@@ -2361,6 +2380,7 @@
       paintUnitStaff(unit);
     });
 
+    paintUnitFleet(unit);
     paintUnitStaff(unit);
 
     // 合同
@@ -2384,6 +2404,65 @@
         '<div class="notice-meta">问题 <b>' + n.issues + "</b> 项 · " + esc(n.problem) + "</div>" +
         "</div>";
     }).join("") : emptyState("该单位暂无通报记录");
+  }
+
+  function paintUnitFleet(unit) {
+    var data = (window.UNIT_OA && window.UNIT_OA[unit.id]) || { generators: [], vehicles: [] };
+    var generators = data.generators || [];
+    var vehicles = data.vehicles || [];
+    var activeGenerators = generators.filter(function (g) { return g.status === "在用"; }).length;
+    var scrappedGenerators = generators.filter(function (g) { return g.status === "报废"; }).length;
+    var expiringVehicles = vehicles.filter(function (v) {
+      var days = daysFrom(v.insuranceExp);
+      return days != null && days >= 0 && days <= 90;
+    }).length;
+
+    $("#unit-fleet-summary").innerHTML = [
+      ["油机总数", generators.length, "台", ""],
+      ["在用油机", activeGenerators, "台", ""],
+      ["报废油机", scrappedGenerators, "台", scrappedGenerators ? "danger" : ""],
+      ["车辆总数", vehicles.length, "辆", ""],
+      ["保险临期", expiringVehicles, "辆", expiringVehicles ? "warn" : ""]
+    ].map(function (item) {
+      return '<div class="unit-fleet-stat ' + item[3] + '"><b>' + item[1] + '</b><span>' + item[0] + " · " + item[2] + "</span></div>";
+    }).join("");
+
+    $("#unit-generator-count").textContent = generators.length + " 台";
+    $("#unit-generators").innerHTML = generators.length ?
+      '<table class="data-table unit-generator-table"><thead><tr><th>油机编码</th><th>地市</th><th>区域</th><th>型号</th><th>额定功率</th><th>产权归属</th><th>使用状态</th></tr></thead><tbody>' +
+      generators.map(function (g) {
+        return "<tr>" +
+          '<td class="name-cell">' + esc(g.code) + "</td>" +
+          "<td>" + esc(cityName(g.city)) + "</td>" +
+          "<td>" + esc(g.area || "—") + "</td>" +
+          "<td>" + esc(g.model || "—") + "</td>" +
+          "<td>" + esc(g.power ? g.power + " kW" : "—") + "</td>" +
+          "<td>" + esc(g.ownership || "—") + "</td>" +
+          "<td>" + statusTag(g.status || "未登记", g.status === "在用" ? "ok" : "danger") + "</td>" +
+          "</tr>";
+      }).join("") + "</tbody></table>" : emptyState("暂无油机记录");
+
+    $("#unit-vehicle-count").textContent = vehicles.length + " 辆";
+    $("#unit-vehicles").innerHTML = vehicles.length ?
+      '<table class="data-table unit-vehicle-table"><thead><tr><th>车牌号</th><th>地市</th><th>区域</th><th>车辆类型</th><th>车辆用途</th><th>产权属性</th><th>保险到期日</th><th>保险状态</th><th>车辆状态</th></tr></thead><tbody>' +
+      vehicles.map(function (v) {
+        var days = daysFrom(v.insuranceExp);
+        var dateCls = days == null ? "" : (days < 0 ? "date-danger" : (days <= 90 ? "date-warn" : ""));
+        var insuranceTag = days == null ? statusTag("未登记", "warn") :
+          (days < 0 ? statusTag("已过期", "danger") :
+            (days <= 90 ? statusTag("临期 · " + days + " 天", "warn") : statusTag("有效", "ok")));
+        return "<tr>" +
+          '<td class="name-cell">' + esc(v.plate) + "</td>" +
+          "<td>" + esc(cityName(v.city)) + "</td>" +
+          "<td>" + esc(v.area || "—") + "</td>" +
+          "<td>" + esc(v.category || "—") + "</td>" +
+          "<td>" + esc(v.usage || "—") + "</td>" +
+          "<td>" + esc(v.ownership || "—") + "</td>" +
+          '<td><span class="' + dateCls + '">' + esc(v.insuranceExp || "—") + "</span></td>" +
+          "<td>" + insuranceTag + "</td>" +
+          "<td>" + statusTag(v.status || "未登记", v.status === "在用" ? "ok" : "danger") + "</td>" +
+          "</tr>";
+      }).join("") + "</tbody></table>" : emptyState("暂无车辆记录");
   }
 
   function sortValue(s, key) {

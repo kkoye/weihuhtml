@@ -1192,11 +1192,6 @@ table { border-collapse: collapse; width: 100%; }
 
 /* 拆塔高危作业与巡检合同执行 */
 .project-safety-card { margin-top: 16px; }
-.project-safety-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-.project-safety-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.project-safety-metric { padding: 12px; background: #FBFCFE; border: 1px solid var(--line-soft); border-radius: 8px; }
-.project-safety-metric span { display: block; font-size: 10px; color: var(--muted); }
-.project-safety-metric b { display: block; margin-top: 6px; font-size: 13px; color: var(--text); }
 .project-safety-card .matrix-cell { cursor: default; }
 
 .hazard-rules { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
@@ -1234,7 +1229,7 @@ table { border-collapse: collapse; width: 100%; }
 @media (max-width: 1180px) {
   .home-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .check-point-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .meeting-safety-grid, .inspection-progress-grid, .project-safety-grid { grid-template-columns: 1fr; gap: 12px; }
+  .meeting-safety-grid, .inspection-progress-grid { grid-template-columns: 1fr; gap: 12px; }
   .cert-req-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .contract-breakdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1287,6 +1282,10 @@ table { border-collapse: collapse; width: 100%; }
 /* ---------- 资源能力 ---------- */
 .resource-stack { display: flex; flex-direction: column; gap: 16px; }
 .resource-card small { display: block; margin-top: 6px; font-size: 10px; color: var(--muted); }
+.equipment-unit-scroll { max-height: none; }
+.equipment-unit-table .num-cell { text-align: right; font-variant-numeric: tabular-nums; }
+.equipment-unit-table th:first-child, .equipment-unit-table td:first-child { width: 64px; text-align: center; }
+.equipment-unit-table tfoot td { background: #FBFCFE; font-weight: 700; border-top: 1px solid var(--line); }
 
 /* ---------- 工单质检 ---------- */
 .quality-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
@@ -1439,6 +1438,30 @@ table { border-collapse: collapse; width: 100%; }
 }
 .city-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
 .city-tag small { color: var(--muted); font-size: 10px; }
+
+.unit-fleet-card { margin-top: 16px; }
+.unit-fleet-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.unit-fleet-stat {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #FBFCFE;
+}
+.unit-fleet-stat b { display: block; color: var(--primary); font-size: 20px; line-height: 1.3; }
+.unit-fleet-stat span { display: block; color: var(--muted); font-size: 11px; }
+.unit-fleet-stat.warn b { color: var(--orange); }
+.unit-fleet-stat.danger b { color: var(--red); }
+.unit-fleet-section + .unit-fleet-section { margin-top: 16px; }
+.unit-fleet-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.unit-fleet-heading h3 { font-size: 13px; color: var(--text); }
+.unit-fleet-table { max-height: 400px; }
+.unit-generator-table { min-width: 900px; }
+.unit-vehicle-table { min-width: 1120px; }
 
 .staff-card { margin-top: 16px; }
 .table-tools { display: flex; align-items: center; gap: 8px; }
@@ -1742,9 +1765,12 @@ table { border-collapse: collapse; width: 100%; }
   .unit-hero h1 { font-size: 15pt; }
   .kpi b, .hero-stat b { font-size: 14pt; }
   .unit-top-grid, .unit-bottom-grid, .city-grid, .project-bottom { gap: 8px; margin-top: 8px; }
+  .unit-fleet-card { margin-top: 8px; break-inside: auto; }
+  .unit-fleet-summary, .unit-fleet-heading { break-inside: avoid; }
   .staff-card { margin-top: 8px; }
   .unit-staff-table-wrap { max-height: none !important; overflow: visible !important; }
   .data-table { font-size: 8.5pt; }
+  .unit-generator-table, .unit-vehicle-table { min-width: 0; }
   .data-table th, .data-table td { padding: 3px 5px; }
   .data-table th { position: static; }
   .card-head { margin-bottom: 6px; }

@@ -1,10 +1,10 @@
 # 江苏代维管理看板
 
-纯静态站点，无构建步骤、无后端依赖。入口 `index.html` 会自动跳转到 `看板.html`，并保留 URL 上的 hash。
+纯静态站点，无构建步骤、无后端依赖。完整页面与模板均位于 `index.html`。
 
 ## 本地打开
 
-直接双击 `index.html` 即可（会跳转到 `看板.html`）。也可以双击 `看板.html` 直接进入。
+直接双击 `index.html` 即可。
 
 如需用本地服务器预览，在本目录执行：
 
@@ -18,8 +18,7 @@ python -m http.server 8000
 
 ```text
 .
-├── index.html          # 入口，自动跳转到 看板.html 并保留 hash
-├── 看板.html            # 看板页面与模板
+├── index.html          # 完整看板页面与模板
 ├── assets/
 │   ├── app.css         # 样式
 │   ├── app.js          # 路由、渲染与交互
